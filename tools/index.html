@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>무료 웹 도구 모음 — 글자수·바이트 세기, 이미지 압축, 텍스트 정리, 비밀번호 생성기 | 2027 급여·생활 계산기</title>
+  <meta name="description" content="설치·회원가입 없이 브라우저 안에서만 처리되는 무료 웹 도구 4종: 글자수·바이트(EUC-KR/UTF-8) 세기, 이미지 압축·리사이즈·변환, 텍스트 정리·변환, 안전한 비밀번호 생성기. 입력과 파일은 서버로 전송되지 않습니다." />
+  <link rel="canonical" href="https://hhp4rjphn4-cmyk.github.io/Good/tools/" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="2027 급여·생활 계산기" />
+  <meta property="og:title" content="무료 웹 도구 모음 — 글자수·이미지·텍스트·비밀번호" />
+  <meta property="og:description" content="100% 기기 내 브라우저 처리(서버 전송 0%) 무료 도구 4종: 글자수·바이트 세기, 이미지 압축·리사이즈·변환, 텍스트 정리·변환, 안전한 비밀번호 생성기." />
+  <meta property="og:url" content="https://hhp4rjphn4-cmyk.github.io/Good/tools/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="무료 웹 도구 모음 — 글자수·이미지·텍스트·비밀번호" />
+  <meta name="twitter:description" content="글자수·바이트(EUC-KR/UTF-8) 세기, 이미지 압축·리사이즈·변환, 텍스트 정리·변환, 안전한 비밀번호 생성기. 모든 처리는 브라우저 안에서만." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "무료 웹 도구 모음 (글자수·이미지·텍스트·비밀번호)",
+    "url": "https://hhp4rjphn4-cmyk.github.io/Good/tools/",
+    "description": "직장인·취준생·블로거가 매일 쓰는 100% 기기 내 브라우저 처리 무료 유틸리티 4종: 글자수·바이트(EUC-KR/UTF-8) 세기, 이미지 압축·리사이즈·변환, 텍스트 정리·변환기, 안전한 비밀번호 생성기·강도 체크",
+    "inLanguage": "ko-KR",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "웹 브라우저 (모바일·데스크톱)",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "2027 급여·생활 계산기",
+      "url": "https://hhp4rjphn4-cmyk.github.io/Good/"
+    },
+    "featureList": [
+      "글자수·바이트 세기 (공백 포함/제외, 줄바꿈 제외, EUC-KR·UTF-8 동시 표시, 200자 원고지 매수, SMS 90B/LMS 2,000B, 자소서 목표 글자수 진행률)",
+      "이미지 압축·리사이즈·변환 (JPEG/WebP/PNG, 최대 가로폭 프리셋, 품질 조절, 전/후 용량 비교, 원클릭 다운로드)",
+      "텍스트 정리·변환기 (빈 줄·중복 줄 제거, 줄 정렬, 접두사·접미사·번호, 대소문자 변환, 찾아 바꾸기, 1단계 실행 취소)",
+      "안전한 비밀번호 생성기 (crypto.getRandomValues 거절 샘플링, 길이 8~64자, 문자셋 토글, 엔트로피 비트·강도 표시)"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --good: #059669;
+      --good-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 16px;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --ink: #f8fafc;
+        --muted: #94a3b8;
+        --line: #334155;
+        --accent: #60a5fa;
+        --accent-soft: rgba(96, 165, 250, 0.14);
+        --good: #34d399;
+        --good-soft: rgba(52, 211, 153, 0.14);
+        --warn: #fbbf24;
+        --warn-soft: rgba(251, 191, 36, 0.14);
+        --danger: #f87171;
+        --danger-soft: rgba(248, 113, 113, 0.14);
+        --shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 16px 14px calc(32px + env(safe-area-inset-bottom));
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+    header { margin-bottom: 14px; }
+    h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 13px; margin: 0; }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin: 14px 0 16px;
+    }
+    .tab {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .field label span.hint { color: var(--muted); font-weight: 400; font-size: 12px; }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 16px;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: inherit;
+    }
+    textarea {
+      width: 100%;
+      min-height: 190px;
+      resize: vertical;
+      padding: 12px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-family: inherit;
+    }
+    input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 0;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 32px;
+      accent-color: var(--accent);
+    }
+    input[type="range"]:disabled { opacity: 0.4; }
+    .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .chip:active { transform: scale(0.97); }
+    .toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink);
+      margin: 6px 0 0;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .toggle input { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+    .opt-row { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-bottom: 8px; }
+    .opt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .sec-title { font-size: 14px; font-weight: 800; margin: 0 0 10px; letter-spacing: -0.01em; }
+    .result-hero {
+      background: var(--accent-soft);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .result-label { font-size: 12px; color: var(--accent); font-weight: 700; }
+    .result-big { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 2px 0; font-variant-numeric: tabular-nums; }
+    .result-diff { font-size: 13px; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .badge.ok { background: var(--good-soft); color: var(--good); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); }
+    .badge.danger { background: var(--danger-soft); color: var(--danger); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 9px 4px; border-bottom: 1px solid var(--line); text-align: left; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.total td { font-weight: 800; border-bottom: none; border-top: 2px solid var(--line); }
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 12px 0 0;
+    }
+    .note strong { color: var(--ink); }
+    .note:empty { display: none; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      appearance: none;
+      font-family: inherit;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn:disabled:hover { border-color: var(--line); color: var(--ink); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { color: #fff; opacity: 0.92; }
+    .btn.small { min-height: 38px; padding: 7px 12px; font-size: 13px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .stat {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      min-width: 0;
+    }
+    .stat .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .stat .v { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; margin-top: 2px; font-variant-numeric: tabular-nums; word-break: break-word; }
+    .stat .s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .stat-wide { grid-column: 1 / -1; }
+    .progress {
+      height: 12px;
+      background: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .progress.over > i { background: var(--warn); }
+    .progress > i.weak { background: var(--danger); }
+    .progress > i.mid { background: var(--warn); }
+    .progress > i.good { background: var(--accent); }
+    .progress > i.strong { background: var(--good); }
+    .dropzone {
+      border: 2px dashed var(--line);
+      border-radius: 14px;
+      padding: 24px 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      cursor: pointer;
+      background: var(--bg);
+      transition: all 0.15s ease;
+    }
+    .dropzone strong { color: var(--ink); font-size: 14px; }
+    .dropzone.drag { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .dropzone:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .img-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .img-preview figure {
+      margin: 0;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px;
+      min-width: 0;
+    }
+    .img-preview img {
+      width: 100%;
+      height: 140px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: var(--card);
+      display: block;
+    }
+    .img-preview figcaption {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .pw-output {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 17px;
+      line-height: 1.5;
+      word-break: break-all;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      min-height: 56px;
+      user-select: all;
+      margin-top: 6px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 1px 5px;
+    }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 0.95; }
+    .guide { margin-top: 22px; }
+    .guide h2 { font-size: 18px; margin: 0 0 10px; letter-spacing: -0.01em; }
+    .guide h3 { font-size: 15px; margin: 16px 0 4px; }
+    .guide h3:first-of-type { margin-top: 0; }
+    .guide p { font-size: 13.5px; color: var(--muted); line-height: 1.7; margin: 0 0 6px; }
+    .guide ul { padding-left: 18px; margin: 6px 0; font-size: 13px; color: var(--muted); line-height: 1.65; }
+    .guide li { margin-bottom: 4px; }
+    .guide strong { color: var(--ink); }
+    details { border-top: 1px solid var(--line); padding: 12px 0; }
+    details:first-of-type { border-top: none; }
+    summary { cursor: pointer; font-weight: 700; font-size: 14px; }
+    details p { margin: 8px 0 0; font-size: 13px; color: var(--muted); line-height: 1.65; }
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 10px;
+      margin: 18px 0 8px;
+      padding: 10px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .foot a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+    .foot a:hover { color: var(--accent); }
+    .foot span.sep { opacity: 0.6; }
+    @media (max-width: 480px) {
+      .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .row2 { grid-template-columns: 1fr; }
+      .result-big { font-size: 26px; }
+      .stat .v { font-size: 16px; }
+      .opt-grid { grid-template-columns: 1fr; }
+      .img-preview img { height: 110px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back-link" href="../">← 2027 계산기 홈으로</a>
+    <header>
+      <h1>무료 웹 도구 모음</h1>
+      <p class="sub">글자수·이미지·텍스트·비밀번호 — 설치·회원가입 없이 · 모든 처리는 내 기기 브라우저 안에서만 (서버 전송 0%)</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="무료 웹 도구 선택">
+      <button class="tab active" id="tab-count" data-tab="count" type="button" role="tab" aria-selected="true" aria-controls="panel-count">글자수·바이트</button>
+      <button class="tab" id="tab-image" data-tab="image" type="button" role="tab" aria-selected="false" aria-controls="panel-image">이미지 압축</button>
+      <button class="tab" id="tab-text" data-tab="text" type="button" role="tab" aria-selected="false" aria-controls="panel-text">텍스트 정리</button>
+      <button class="tab" id="tab-password" data-tab="password" type="button" role="tab" aria-selected="false" aria-controls="panel-password">비밀번호</button>
+    </div>
+
+    <noscript>
+      <div class="card">이 페이지의 도구들은 JavaScript로 브라우저 안에서 동작합니다. 브라우저에서 JavaScript를 켜 주세요.</div>
+    </noscript>
+
+    <!-- ① 글자수 · 바이트 세기 -->
+    <section class="panel active" id="panel-count" role="tabpanel" aria-labelledby="tab-count">
+      <div class="card">
+        <div class="field">
+          <label for="cc-input">글 입력 <span class="hint">입력 내용은 어디에도 전송되지 않아요</span></label>
+          <textarea id="cc-input" spellcheck="false" placeholder="여기에 글을 입력하거나 붙여넣으세요. (자기소개서, 이력서, 블로그 초안, 보고서 등)"></textarea>
+        </div>
+        <div class="opt-row">
+          <label class="toggle"><input type="checkbox" id="cc-no-space" /><span>공백 제외하고 세기</span></label>
+          <label class="toggle"><input type="checkbox" id="cc-no-newline" /><span>줄바꿈 제외하고 세기</span></label>
+        </div>
+        <div class="btn-row">
+          <button class="btn" type="button" id="cc-copy">결과 복사</button>
+          <button class="btn" type="button" id="cc-clear">초기화</button>
+        </div>
+        <p class="note" id="cc-basis">현재 기준: 공백 포함 · 줄바꿈 포함</p>
+      </div>
+
+      <div class="card">
+        <div class="result-hero">
+          <div class="result-label" id="cc-count-label">글자 수 (선택 기준)</div>
+          <div class="result-big" id="cc-count">0자</div>
+          <div class="result-diff" id="cc-sub">공백 포함 0자 · 공백 제외 0자 · 줄바꿈 제외 0자</div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="k">EUC-KR 바이트</div>
+            <div class="v" id="cc-euc">0 B</div>
+            <div class="s" id="cc-euc-s">한글 2B · 영문/숫자/공백 1B</div>
+          </div>
+          <div class="stat">
+            <div class="k">UTF-8 바이트</div>
+            <div class="v" id="cc-utf">0 B</div>
+            <div class="s" id="cc-utf-s">TextEncoder 실제 바이트</div>
+          </div>
+          <div class="stat">
+            <div class="k">단어 수</div>
+            <div class="v" id="cc-words">0개</div>
+            <div class="s">공백으로 구분</div>
+          </div>
+          <div class="stat">
+            <div class="k">줄 수</div>
+            <div class="v" id="cc-lines">0줄</div>
+            <div class="s">줄바꿈 기준</div>
+          </div>
+          <div class="stat">
+            <div class="k">200자 원고지</div>
+            <div class="v" id="cc-pages">0매</div>
+            <div class="s">올림(글자 수 ÷ 200)</div>
+          </div>
+          <div class="stat">
+            <div class="k">예상 읽기 시간</div>
+            <div class="v" id="cc-read">0초</div>
+            <div class="s">분당 500자 기준</div>
+          </div>
+          <div class="stat stat-wide">
+            <div class="k">SMS / LMS 판정 (EUC-KR 기준) <span class="badge ok" id="cc-sms-badge">SMS</span></div>
+            <div class="v" id="cc-sms">0 B / 90 B</div>
+            <div class="s" id="cc-sms-s">SMS 90바이트 이내</div>
+          </div>
+        </div>
+        <table style="margin-top:12px">
+          <thead>
+            <tr><th>바이트 기준</th><th class="num">공백 포함</th><th class="num">공백 제외</th><th class="num">줄바꿈 제외</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>EUC-KR</td><td class="num" id="cc-euc-in">0 B</td><td class="num" id="cc-euc-out">0 B</td><td class="num" id="cc-euc-nl">0 B</td></tr>
+            <tr><td>UTF-8</td><td class="num" id="cc-utf-in">0 B</td><td class="num" id="cc-utf-out">0 B</td><td class="num" id="cc-utf-nl">0 B</td></tr>
+          </tbody>
+        </table>
+        <p class="note">EUC-KR은 영문·숫자·공백 등 기본 ASCII를 1바이트, 한글·한자·기호를 2바이트로 셉니다(이모지 등 EUC-KR에 없는 문자도 2바이트로 계산). UTF-8은 <code>TextEncoder</code>가 실제로 인코딩한 바이트 수예요.</p>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label for="cc-goal">자소서 목표 글자수 <span class="hint" id="cc-goal-hint">기준: 공백 포함</span></label>
+          <select id="cc-goal">
+            <option value="500">500자</option>
+            <option value="700">700자</option>
+            <option value="1000" selected>1,000자</option>
+            <option value="1500">1,500자</option>
+          </select>
+        </div>
+        <div class="progress" id="cc-goal-bar"><i id="cc-goal-fill"></i></div>
+        <div class="result-diff" id="cc-goal-text" style="margin-top:8px">0 / 1,000자 (0%) · 1,000자 남음</div>
+      </div>
+    </section>
+
+    <!-- ② 이미지 압축 · 리사이즈 · 변환 -->
+    <section class="panel" id="panel-image" role="tabpanel" aria-labelledby="tab-image">
+      <div class="card">
+        <div class="dropzone" id="im-drop" tabindex="0" role="button" aria-label="이미지 선택 또는 끌어다 놓기">
+          <strong>이미지를 클릭해서 선택하거나 여기로 끌어다 놓으세요</strong><br />
+          JPG · PNG · WebP · GIF 등 · 파일은 서버로 올라가지 않아요
+        </div>
+        <input type="file" id="im-file" accept="image/*" class="hidden" />
+        <p class="note" id="im-fileinfo">아직 선택한 이미지가 없어요.</p>
+        <p class="note" id="im-error" role="alert" style="color: var(--danger)"></p>
+      </div>
+
+      <div class="card">
+        <div class="row2">
+          <div class="field">
+            <label for="im-format">출력 포맷</label>
+            <select id="im-format">
+              <option value="image/jpeg" selected>JPEG (.jpg)</option>
+              <option value="image/webp">WebP (.webp)</option>
+              <option value="image/png">PNG (.png)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="im-maxw">최대 가로폭</label>
+            <select id="im-maxw">
+              <option value="0" selected>원본 유지</option>
+              <option value="1920">1920px</option>
+              <option value="1280">1280px</option>
+              <option value="1000">1000px</option>
+              <option value="800">800px</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="im-quality">품질 <span class="hint" id="im-quality-val">80%</span></label>
+          <input type="range" id="im-quality" min="10" max="100" step="1" value="80" />
+          <p class="note" id="im-quality-note">JPEG·WebP는 품질이 낮을수록 용량이 줄어요. PNG는 품질 설정이 적용되지 않아요.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" type="button" id="im-download" disabled>원클릭 다운로드</button>
+          <button class="btn" type="button" id="im-reset">다른 이미지 선택</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="result-hero">
+          <div class="result-label">압축 결과 <span class="badge ok" id="im-status">대기</span></div>
+          <div class="result-big" id="im-size">-</div>
+          <div class="result-diff" id="im-diff">이미지를 선택하면 여기에 전/후 비교가 표시돼요.</div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="k">전 (원본)</div>
+            <div class="v" id="im-before">-</div>
+            <div class="s" id="im-before-dim">-</div>
+          </div>
+          <div class="stat">
+            <div class="k">후 (변환 결과)</div>
+            <div class="v" id="im-after">-</div>
+            <div class="s" id="im-after-dim">-</div>
+          </div>
+          <div class="stat">
+            <div class="k">용량 절감률</div>
+            <div class="v" id="im-saving">-</div>
+            <div class="s" id="im-saving-s">원본 대비</div>
+          </div>
+          <div class="stat">
+            <div class="k">출력 파일</div>
+            <div class="v" id="im-name" style="font-size:13px">-</div>
+            <div class="s" id="im-type">-</div>
+          </div>
+        </div>
+        <div class="img-preview">
+          <figure>
+            <img id="im-thumb-before" alt="원본 미리보기" class="hidden" />
+            <figcaption id="im-thumb-before-cap">원본</figcaption>
+          </figure>
+          <figure>
+            <img id="im-thumb-after" alt="변환 결과 미리보기" class="hidden" />
+            <figcaption id="im-thumb-after-cap">변환 결과</figcaption>
+          </figure>
+        </div>
+        <p class="note"><strong>100% 기기 내 처리</strong>: 이미지는 서버로 업로드되지 않고 이 브라우저의 <code>&lt;canvas&gt;</code>에서만 압축·리사이즈·변환됩니다. 투명 PNG를 JPEG로 바꾸면 투명 영역은 흰색으로 채워집니다. GIF는 첫 프레임만 변환돼요.</p>
+      </div>
+    </section>
+
+    <!-- ③ 텍스트 정리 · 변환기 -->
+    <section class="panel" id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+      <div class="card">
+        <div class="field">
+          <label for="tc-input">텍스트 입력 <span class="hint" id="tc-count">0자 · 0줄</span></label>
+          <textarea id="tc-input" spellcheck="false" placeholder="정리할 텍스트를 붙여넣으세요. 아래 버튼을 누르면 입력창의 텍스트에 바로 적용되고, 직전 상태는 1단계까지 되돌릴 수 있어요."></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" type="button" id="tc-copy">결과 복사</button>
+          <button class="btn" type="button" id="tc-undo" disabled>↩ 실행 취소 (1단계)</button>
+          <button class="btn" type="button" id="tc-clear">초기화</button>
+        </div>
+        <p class="note" id="tc-status" aria-live="polite">버튼을 누르면 결과가 입력창에 적용돼요.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title">줄 정리</h2>
+        <div class="btn-row">
+          <button class="btn small" type="button" data-tc="empty">빈 줄 제거</button>
+          <button class="btn small" type="button" data-tc="dedupe">중복 줄 제거 (순서 유지)</button>
+          <button class="btn small" type="button" data-tc="trim">줄 앞뒤 공백 제거</button>
+          <button class="btn small" type="button" data-tc="spaces">연속 공백 1칸 정리</button>
+        </div>
+        <p class="note">중복 줄 제거는 처음 나온 줄을 남기고 순서를 유지해요. 공백만 있는 줄은 빈 줄로 보고 제거합니다.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title">줄 정렬</h2>
+        <div class="btn-row">
+          <button class="btn small" type="button" data-tc="sort-asc">가나다·알파벳 오름차순 ↑</button>
+          <button class="btn small" type="button" data-tc="sort-desc">가나다·알파벳 내림차순 ↓</button>
+        </div>
+        <p class="note">한글 가나다 · 영문 알파벳 · 숫자를 함께 자연스러운 순서로 정렬해요(예: 2 &lt; 10). 빈 줄도 한 줄로 취급해 정렬됩니다.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title">줄 번호 · 접두사 · 접미사</h2>
+        <div class="row2">
+          <div class="field">
+            <label for="tc-prefix">접두사 (줄 앞에)</label>
+            <input type="text" id="tc-prefix" placeholder="예: • " />
+          </div>
+          <div class="field">
+            <label for="tc-suffix">접미사 (줄 뒤에)</label>
+            <input type="text" id="tc-suffix" placeholder="예: / 확인" />
+          </div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="tc-number" /><span>줄 번호 매기기 (1. 2. 3. …)</span></label>
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn small" type="button" data-tc="affix">접두사·접미사·번호 적용</button>
+        </div>
+        <p class="note">빈 줄은 그대로 두고 내용이 있는 줄에만 적용해요.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title">대소문자 변환</h2>
+        <div class="btn-row">
+          <button class="btn small" type="button" data-tc="upper">전체 대문자</button>
+          <button class="btn small" type="button" data-tc="lower">전체 소문자</button>
+          <button class="btn small" type="button" data-tc="title">단어 첫 글자 대문자</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title">찾아 바꾸기</h2>
+        <div class="row2">
+          <div class="field">
+            <label for="tc-find">찾을 텍스트</label>
+            <input type="text" id="tc-find" placeholder="찾을 내용" />
+          </div>
+          <div class="field">
+            <label for="tc-replace">바꿀 텍스트</label>
+            <input type="text" id="tc-replace" placeholder="바꿀 내용 (비우면 삭제)" />
+          </div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="tc-regex" /><span>정규식으로 찾기 (기본은 입력한 그대로 리터럴 치환)</span></label>
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn small" type="button" data-tc="replace">찾아 바꾸기</button>
+        </div>
+        <p class="note">리터럴 치환은 <code>$</code>, <code>&amp;</code> 같은 기호도 글자 그대로 안전하게 바꿔요.</p>
+      </div>
+    </section>
+
+    <!-- ④ 안전한 비밀번호 생성기 · 강도 체크 -->
+    <section class="panel" id="panel-password" role="tabpanel" aria-labelledby="tab-password">
+      <div class="card">
+        <div class="result-label" style="color: var(--accent); font-size: 12px; font-weight: 700;">생성된 비밀번호</div>
+        <div class="pw-output" id="pw-out" aria-live="polite">-</div>
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn primary" type="button" id="pw-copy">복사</button>
+          <button class="btn" type="button" id="pw-regen">새로 만들기</button>
+        </div>
+        <p class="note">비밀번호는 이 기기의 <code>crypto.getRandomValues</code>로만 만들어지고 어디에도 저장·전송되지 않아요. 이 화면을 닫으면 사라집니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label for="pw-length">길이 <span class="hint" id="pw-length-val">16자</span></label>
+          <input type="range" id="pw-length" min="8" max="64" step="1" value="16" />
+        </div>
+        <div class="opt-grid">
+          <label class="toggle"><input type="checkbox" class="pw-opt" id="pw-lower" checked /><span>소문자 (a-z)</span></label>
+          <label class="toggle"><input type="checkbox" class="pw-opt" id="pw-upper" checked /><span>대문자 (A-Z)</span></label>
+          <label class="toggle"><input type="checkbox" class="pw-opt" id="pw-digits" checked /><span>숫자 (0-9)</span></label>
+          <label class="toggle"><input type="checkbox" class="pw-opt" id="pw-symbols" checked /><span>특수문자 (!@#$…)</span></label>
+          <label class="toggle"><input type="checkbox" class="pw-opt" id="pw-noamb" /><span>헷갈리는 문자 제외 (0 O 1 l I)</span></label>
+        </div>
+        <p class="note" id="pw-charset">문자 풀 86개</p>
+      </div>
+
+      <div class="card">
+        <div class="result-hero">
+          <div class="result-label">강도 <span class="badge ok" id="pw-label">매우 강함</span></div>
+          <div class="result-big" id="pw-entropy">102.8 bits</div>
+          <div class="result-diff" id="pw-entropy-sub">길이 16 × log₂(문자 풀 86)</div>
+        </div>
+        <div class="progress" id="pw-bar"><i id="pw-bar-fill"></i></div>
+        <table style="margin-top:12px">
+          <tbody>
+            <tr><td>문자 풀 크기</td><td class="num" id="pw-pool">86개</td></tr>
+            <tr><td>가능한 조합 수</td><td class="num" id="pw-combos">86^16</td></tr>
+            <tr><td>엔트로피</td><td class="num" id="pw-bits">102.8 bits</td></tr>
+            <tr class="total"><td>강도</td><td class="num" id="pw-strength">매우 강함</td></tr>
+          </tbody>
+        </table>
+        <p class="note">엔트로피 = 길이 × log₂(문자 풀 크기). 60 bits 이상을 권장하고, 사이트마다 다른 비밀번호를 쓰는 것이 가장 안전해요. 8자 미만은 만들 수 없습니다.</p>
+      </div>
+    </section>
+
+    <!-- SEO 가이드 · 개인정보 비전송 안내 · FAQ -->
+    <section class="guide" aria-labelledby="guide-title">
+      <div class="card">
+        <h2 id="guide-title">무료 웹 도구 모음 — 이렇게 활용하세요</h2>
+        <h3>① 글자수 · 바이트 세기</h3>
+        <p>자기소개서·이력서·블로그 초안·과제 보고서의 <strong>글자 수(공백 포함·제외)</strong>와 <strong>바이트 수(EUC-KR·UTF-8)</strong>를 한 화면에서 동시에 확인하세요. <strong>200자 원고지 매수</strong>, 예상 읽기 시간, <strong>SMS(90바이트)·LMS(2,000바이트)</strong> 판정, 자소서 목표 글자수(500·700·1,000·1,500자) 진행률까지 자동으로 계산됩니다. 위 체크박스로 공백 제외·줄바꿈 제외 기준을 바꾸면 원고지·읽기 시간·SMS·진행률에 바로 반영됩니다.</p>
+        <h3>② 이미지 압축 · 리사이즈 · 변환</h3>
+        <p>블로그·포트폴리오·지원서에 올릴 사진을 <strong>JPEG / WebP / PNG</strong>로 바꾸고, 최대 가로폭(1920·1280·1000·800px)과 품질(10~100%)을 조절해 용량을 줄이세요. 전/후 해상도·파일 용량·절감률을 비교하고 <strong>원클릭으로 다운로드</strong>할 수 있습니다. 모든 변환은 브라우저의 <code>&lt;canvas&gt;</code>에서만 이뤄지며 이미지는 서버로 전송되지 않습니다.</p>
+        <h3>③ 텍스트 정리 · 변환기</h3>
+        <p>메신저·메모·스프레드시트에서 복사한 지저분한 텍스트를 한 번에 정리하세요. <strong>빈 줄 제거, 중복 줄 제거(순서 유지), 줄 앞뒤 공백 제거, 연속 공백 1칸 정리, 가나다·알파벳 정렬, 줄 번호·접두사·접미사 추가, 대소문자 변환, 찾아 바꾸기(리터럴 기본·정규식 선택)</strong>를 지원하고, 실수했을 때는 <strong>실행 취소(1단계)</strong>로 직전 상태를 되돌릴 수 있습니다.</p>
+        <h3>④ 안전한 비밀번호 생성기 · 강도 체크</h3>
+        <p><code>crypto.getRandomValues</code> 운영체제 보안 난수와 <strong>거절 샘플링</strong>으로 모듈로 편향 없이 8~64자 비밀번호를 만듭니다. 대문자·소문자·숫자·특수문자와 헷갈리는 문자(0 O 1 l I) 제외를 토글로 고르고, <strong>조합 공간 기반 엔트로피(bits)</strong>와 강도 라벨을 실시간으로 확인하세요.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">개인정보 비전송 안내 (100% 기기 내 처리)</h3>
+        <p>이 페이지의 모든 도구는 <strong>서버로 아무것도 전송하지 않습니다.</strong> 입력한 글과 선택한 이미지는 이 기기의 브라우저 메모리 안에서만 처리되고, 새로고침하거나 페이지를 닫으면 즉시 사라집니다. 외부 CDN·광고·분석 스크립트를 불러오지 않아 <strong>인터넷이 끊겨도 동작</strong하며, 회원가입·로그인·설치가 필요 없습니다. 이 사이트의 개인정보처리방침은 <a href="../privacy.html">개인정보처리방침</a> 페이지에서 확인할 수 있습니다.</p>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:16px; margin:0 0 4px">자주 묻는 질문 (FAQ)</h2>
+        <details>
+          <summary>글자수에서 EUC-KR과 UTF-8 바이트는 어떻게 다른가요?</summary>
+          <p>EUC-KR(한국어 인코딩)은 한글·한자·기호를 2바이트, 영문·숫자·공백·줄바꿈을 1바이트로 셉니다. UTF-8은 한글 3바이트, 영문 1바이트, 이모지 4바이트로 셉니다. 국내 기업·정부 지원서의 &ldquo;바이트 기준&rdquo;은 보통 EUC-KR(CP949) 기준이므로, 지원서 글자수 제한은 EUC-KR 값을 확인하세요.</p>
+        </details>
+        <details>
+          <summary>200자 원고지 매수는 어떻게 계산하나요?</summary>
+          <p>원고지 매수 = 올림(글자 수 ÷ 200)입니다. 예를 들어 공백 포함 201자면 2매, 0자면 0매입니다. 체크박스 옵션(공백 제외·줄바꿈 제외)을 켜면 그 기준 글자 수로 계산합니다.</p>
+        </details>
+        <details>
+          <summary>SMS 90바이트, LMS 2,000바이트 기준은 무엇인가요?</summary>
+          <p>한국 이동통신 문자 메시지 규격을 기준으로 했습니다. EUC-KR 기준 90바이트 이내는 SMS(90바이트), 90바이트 초과~2,000바이트 이내는 LMS(장문 문자, 2,000바이트), 2,000바이트를 넘으면 나누어 보내야 합니다. 실제 발송 가능 여부는 통신사·단말에 따라 다를 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>자소서 목표 글자수 진행률은 어느 기준인가요?</summary>
+          <p>체크박스로 고른 현재 기준(기본값: 공백 포함·줄바꿈 포함) 글자 수를 목표 글자수로 나눈 비율입니다. 목표를 넘으면 진행률 바가 주황색으로 바뀌고 초과 글자 수를 표시합니다. 자기소개서는 보통 공백 포함 기준으로 세므로 기본값을 그대로 쓰면 됩니다.</p>
+        </details>
+        <details>
+          <summary>이미지가 서버로 업로드되나요? 어떤 형식을 지원하나요?</summary>
+          <p>아니요. 이미지는 브라우저의 Canvas API로 기기 안에서만 변환되고 어디에도 전송·저장되지 않습니다. 브라우저가 열 수 있는 이미지(JPG·PNG·WebP·GIF·BMP·AVIF 등)를 입력으로 받고, 출력은 JPEG·WebP·PNG 중에서 고릅니다. HEIC 등 브라우저가 직접 열지 못하는 형식은 오류 메시지로 안내합니다. 투명 PNG를 JPEG로 바꾸면 투명 영역은 흰색으로 채워지고, GIF는 첫 프레임만 변환됩니다.</p>
+        </details>
+        <details>
+          <summary>WebP로 바꾸면 무엇이 좋은가요?</summary>
+          <p>웹·블로그 업로드에서 같은 화질 대비 JPEG보다 용량이 작은 경우가 많습니다. 다만 일부 구형 프로그램·문서 편집기에서는 열리지 않을 수 있으니, 호환이 필요하면 JPEG를 선택하세요. PNG는 품질 슬라이더가 적용되지 않으며(무손실), 투명 배경을 유지합니다.</p>
+        </details>
+        <details>
+          <summary>텍스트 정리에서 중복 줄 제거와 정렬은 어떤 규칙인가요?</summary>
+          <p>중복 줄 제거는 처음 나온 줄을 남기고 순서를 유지합니다(대소문자·공백까지 정확히 같은 줄만 중복으로 봅니다). 정렬은 한글 가나다·영문 알파벳·숫자를 함께 자연 순서로 정렬하며(숫자는 2가 10보다 앞), 빈 줄도 한 줄로 포함해 정렬합니다. 대소문자 변환·찾아 바꾸기는 한글에는 영향을 주지 않습니다.</p>
+        </details>
+        <details>
+          <summary>생성한 비밀번호는 정말 안전한가요? 엔트로피는 무슨 뜻인가요?</summary>
+          <p>브라우저의 <code>crypto.getRandomValues</code>(운영체제 보안 난수)로 난수를 만들고, 2³²가 문자 풀 크기로 나누어떨어지지 않을 때 생기는 모듈로 편향을 막기 위해 <strong>거절 샘플링</strong>을 적용합니다. 엔트로피(bits) = 길이 × log₂(문자 풀 크기)로, 이론상 가능한 조합 공간의 크기를 로그로 나타낸 값입니다. 60 bits 이상(예: 전체 문자셋 12자 ≈ 77 bits)을 권장하며, 화면에 표시된 비밀번호는 저장·전송되지 않으니 쓰는 즉시 비밀번호 관리자에 보관하세요.</p>
+        </details>
+        <details>
+          <summary>이 도구들은 무료인가요?</summary>
+          <p>네. 회원가입·로그인·설치 없이 무료로 쓸 수 있고, 광고·추적 스크립트가 없습니다. 같은 사이트의 <a href="../">2027 급여·생활 계산기</a>도 함께 이용해 보세요.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <a href="../">2027 급여·생활 계산기</a><span class="sep">·</span>
+      <a href="../about.html">사이트 안내 · 공식 근거</a><span class="sep">·</span>
+      <a href="../privacy.html">개인정보처리방침</a><span class="sep">·</span>
+      <a href="https://github.com/hhp4rjphn4-cmyk/Good/issues" rel="noopener">오류 제보</a>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // <pure>
+    // ===== 순수 로직 (DOM과 무관, 단위 검증 대상) =====
+    function normalizeNewlines(t) { return String(t).replace(/\r\n?/g, '\n'); }
+    function countChars(t) { return Array.from(String(t)).length; }
+    function stripAllWhitespace(t) { return String(t).replace(/\s/g, ''); }
+    function stripNewlines(t) { return String(t).replace(/[\r\n]/g, ''); }
+    function utf8Bytes(t) {
+      if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(String(t)).length;
+      let out = 0;
+      for (const ch of String(t)) {
+        const cp = ch.codePointAt(0);
+        if (cp <= 0x7f) out += 1;
+        else if (cp <= 0x7ff) out += 2;
+        else if (cp <= 0xffff) out += 3;
+        else out += 4;
+      }
+      return out;
+    }
+    function eucKrBytes(t) {
+      let out = 0;
+      for (const ch of String(t)) {
+        out += ch.codePointAt(0) <= 0x7f ? 1 : 2;
+      }
+      return out;
+    }
+    function countWords(t) {
+      const s = String(t).trim();
+      return s ? s.split(/\s+/).length : 0;
+    }
+    function countLines(t) {
+      const s = String(t);
+      return s === '' ? 0 : normalizeNewlines(s).split('\n').length;
+    }
+    function manuscriptPages(chars) { return chars > 0 ? Math.ceil(chars / 200) : 0; }
+    function readingSeconds(chars) { return chars > 0 ? Math.ceil((chars / 500) * 60) : 0; }
+    function formatReading(seconds) {
+      if (seconds <= 0) return '0초';
+      if (seconds < 60) return seconds + '초';
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      return m + '분' + (s ? ' ' + s + '초' : '');
+    }
+    function smsStatus(eucBytes) {
+      if (eucBytes <= 90) return { type: 'SMS', limit: 90, ok: true };
+      if (eucBytes <= 2000) return { type: 'LMS', limit: 2000, ok: true };
+      return { type: 'LMS 초과', limit: 2000, ok: false };
+    }
+    function formatNumber(n) { return Number(n).toLocaleString('ko-KR'); }
+    function formatBytes(n) {
+      const v = Number(n) || 0;
+      if (v < 1024) return Math.round(v) + ' B';
+      if (v < 1024 * 1024) return (v / 1024).toFixed(1) + ' KB';
+      return (v / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+    function calcTargetSize(w, h, maxW) {
+      const origW = Math.max(1, Math.round(Number(w) || 0));
+      const origH = Math.max(1, Math.round(Number(h) || 0));
+      const limit = Number(maxW) || 0;
+      if (!limit || origW <= limit) return { w: origW, h: origH, resized: false };
+      return { w: limit, h: Math.max(1, Math.round((origH * limit) / origW)), resized: true };
+    }
+    function savingPercent(before, after) {
+      if (!before || before <= 0) return 0;
+      return Math.round((1 - after / before) * 1000) / 10;
+    }
+    function mimeInfo(mime) {
+      if (mime === 'image/webp') return { ext: 'webp', label: 'WebP' };
+      if (mime === 'image/png') return { ext: 'png', label: 'PNG' };
+      return { ext: 'jpg', label: 'JPEG' };
+    }
+    function outputName(name, mime) {
+      const ext = mimeInfo(mime).ext;
+      const base = String(name || 'image').replace(/\.[^./\\]+$/, '') || 'image';
+      return base + '-compressed.' + ext;
+    }
+    function removeEmptyLines(t) {
+      return normalizeNewlines(t).split('\n').filter((l) => l.trim() !== '').join('\n');
+    }
+    function removeDuplicateLines(t) {
+      const seen = new Set();
+      const out = [];
+      for (const line of normalizeNewlines(t).split('\n')) {
+        if (!seen.has(line)) { seen.add(line); out.push(line); }
+      }
+      return out.join('\n');
+    }
+    function trimLines(t) {
+      return normalizeNewlines(t).split('\n').map((l) => l.trim()).join('\n');
+    }
+    function collapseSpaces(t) {
+      return normalizeNewlines(t).replace(/[^\S\n]+/g, ' ');
+    }
+    function sortLines(t, dir) {
+      const lines = normalizeNewlines(t).split('\n');
+      const sorted = lines.slice().sort((a, b) => a.localeCompare(b, 'ko', { numeric: true, sensitivity: 'base' }));
+      if (dir === 'desc') sorted.reverse();
+      return sorted.join('\n');
+    }
+    function addAffix(t, opts) {
+      const o = opts || {};
+      const prefix = o.prefix || '';
+      const suffix = o.suffix || '';
+      let n = 0;
+      return normalizeNewlines(t).split('\n').map((line) => {
+        if (line.trim() === '') return line;
+        n += 1;
+        return (o.number ? n + '. ' : '') + prefix + line + suffix;
+      }).join('\n');
+    }
+    function toUpperText(t) { return String(t).toUpperCase(); }
+    function toLowerText(t) { return String(t).toLowerCase(); }
+    function toTitleText(t) {
+      return String(t).toLowerCase().replace(/(^|\s)(\S)/g, (m, sp, ch) => sp + ch.toUpperCase());
+    }
+    function replaceLiteral(t, find, repl) {
+      if (!find) return String(t);
+      return String(t).split(find).join(repl == null ? '' : repl);
+    }
+    function replaceRegex(t, pattern, repl) {
+      if (!pattern) return String(t);
+      return String(t).replace(new RegExp(pattern, 'g'), repl == null ? '' : repl);
+    }
+    // 비밀번호 생성기
+    const PW_SETS = {
+      lower: 'abcdefghijklmnopqrstuvwxyz',
+      upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+      digits: '0123456789',
+      symbols: '!@#$%^&*()-_=+[]{};:,.?/'
+    };
+    const PW_AMBIGUOUS = '0O1lI';
+    function buildPool(opts) {
+      const o = opts || {};
+      let pool = '';
+      if (o.lower) pool += PW_SETS.lower;
+      if (o.upper) pool += PW_SETS.upper;
+      if (o.digits) pool += PW_SETS.digits;
+      if (o.symbols) pool += PW_SETS.symbols;
+      if (o.noAmbiguous) pool = Array.from(pool).filter((c) => PW_AMBIGUOUS.indexOf(c) === -1).join('');
+      return pool;
+    }
+    // 0 <= v < max 를 균등하게: 2^32 를 max 로 나눈 나머지만큼 끝값을 거절(모듈로 편향 제거)
+    function randomIntBelow(max, getRandom) {
+      if (!Number.isInteger(max) || max <= 0 || max > 4294967296) throw new RangeError('max must be 1..2^32');
+      const limit = Math.floor(4294967296 / max) * max;
+      const buf = new Uint32Array(1);
+      let v;
+      do {
+        getRandom(buf);
+        v = buf[0];
+      } while (v >= limit);
+      return v % max;
+    }
+    function generatePassword(length, pool, getRandom) {
+      const len = Math.max(1, Math.floor(Number(length) || 0));
+      if (!pool) return '';
+      let out = '';
+      for (let i = 0; i < len; i++) out += pool[randomIntBelow(pool.length, getRandom)];
+      return out;
+    }
+    function entropyBits(length, poolSize) { return poolSize > 0 ? length * Math.log2(poolSize) : 0; }
+    function strengthOf(bits) {
+      if (bits >= 80) return { label: '매우 강함', level: 'strong' };
+      if (bits >= 60) return { label: '강함', level: 'good' };
+      if (bits >= 40) return { label: '보통', level: 'mid' };
+      return { label: '약함', level: 'weak' };
+    }
+    // </pure>
+
+    // ===== 공용 유틸 =====
+    const $ = (id) => document.getElementById(id);
+    const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+    let toastTimer = null;
+    function toast(msg) {
+      const el = $('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+    async function copyText(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) { /* 아래 fallback 시도 */ }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // ===== 탭 전환 =====
+    const tabButtons = $$('.tab');
+    function activateTab(name) {
+      const btn = tabButtons.find((b) => b.dataset.tab === name);
+      if (!btn) return;
+      tabButtons.forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      $$('.panel').forEach((p) => p.classList.remove('active'));
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      const panel = $('panel-' + name);
+      if (panel) panel.classList.add('active');
+      try { history.replaceState(null, '', '#' + name); } catch (e) { /* 무시 */ }
+    }
+    tabButtons.forEach((btn) => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
+
+    // ===== ① 글자수 · 바이트 세기 =====
+    const ccInput = $('cc-input');
+    function ccBasis(text) {
+      const noSpace = $('cc-no-space').checked;
+      const noNewline = $('cc-no-newline').checked;
+      if (noSpace) return stripAllWhitespace(text);
+      if (noNewline) return stripNewlines(text);
+      return text;
+    }
+    function ccBasisLabel() {
+      const noSpace = $('cc-no-space').checked;
+      const noNewline = $('cc-no-newline').checked;
+      if (noSpace) return '공백 제외 (줄바꿈도 제외)';
+      if (noNewline) return '공백 포함 · 줄바꿈 제외';
+      return '공백 포함 · 줄바꿈 포함';
+    }
+    function updateCount() {
+      const raw = ccInput.value;
+      const incl = raw;
+      const excl = stripAllWhitespace(raw);
+      const nonl = stripNewlines(raw);
+      const basis = ccBasis(raw);
+      const basisChars = countChars(basis);
+      const basisEuc = eucKrBytes(basis);
+      const basisUtf = utf8Bytes(basis);
+
+      $('cc-count').textContent = formatNumber(basisChars) + '자';
+      $('cc-count-label').textContent = '글자 수 · 기준: ' + ccBasisLabel();
+      $('cc-sub').textContent =
+        '공백 포함 ' + formatNumber(countChars(incl)) + '자 · 공백 제외 ' + formatNumber(countChars(excl)) + '자 · 줄바꿈 제외 ' + formatNumber(countChars(nonl)) + '자';
+      $('cc-basis').textContent = '현재 기준: ' + ccBasisLabel() + ' — 원고지 매수·읽기 시간·SMS/LMS·목표 진행률에 적용돼요.';
+
+      $('cc-euc').textContent = formatNumber(basisEuc) + ' B';
+      $('cc-euc-s').textContent = '공백 포함 ' + formatNumber(eucKrBytes(incl)) + ' B · 공백 제외 ' + formatNumber(eucKrBytes(excl)) + ' B';
+      $('cc-utf').textContent = formatNumber(basisUtf) + ' B';
+      $('cc-utf-s').textContent = '공백 포함 ' + formatNumber(utf8Bytes(incl)) + ' B · 공백 제외 ' + formatNumber(utf8Bytes(excl)) + ' B';
+
+      $('cc-words').textContent = formatNumber(countWords(raw)) + '개';
+      $('cc-lines').textContent = formatNumber(countLines(raw)) + '줄';
+      $('cc-pages').textContent = formatNumber(manuscriptPages(basisChars)) + '매';
+      $('cc-read').textContent = formatReading(readingSeconds(basisChars));
+
+      const st = smsStatus(basisEuc);
+      const badge = $('cc-sms-badge');
+      badge.textContent = st.type;
+      badge.className = 'badge ' + (st.type === 'SMS' ? 'ok' : st.type === 'LMS' ? 'warn' : 'danger');
+      $('cc-sms').textContent = formatNumber(basisEuc) + ' B / ' + formatNumber(st.limit) + ' B';
+      $('cc-sms-s').textContent = st.type === 'SMS'
+        ? 'SMS 90바이트 이내 · 한 통으로 발송 가능'
+        : st.type === 'LMS'
+          ? 'LMS(장문) 2,000바이트 이내 · SMS 90B 초과'
+          : 'LMS 2,000바이트 초과 · 나누어 발송 필요';
+
+      $('cc-euc-in').textContent = formatNumber(eucKrBytes(incl)) + ' B';
+      $('cc-euc-out').textContent = formatNumber(eucKrBytes(excl)) + ' B';
+      $('cc-euc-nl').textContent = formatNumber(eucKrBytes(nonl)) + ' B';
+      $('cc-utf-in').textContent = formatNumber(utf8Bytes(incl)) + ' B';
+      $('cc-utf-out').textContent = formatNumber(utf8Bytes(excl)) + ' B';
+      $('cc-utf-nl').textContent = formatNumber(utf8Bytes(nonl)) + ' B';
+
+      const goal = Math.max(1, Number($('cc-goal').value) || 1000);
+      const pct = (basisChars / goal) * 100;
+      const bar = $('cc-goal-bar');
+      const fill = $('cc-goal-fill');
+      fill.style.width = Math.min(100, pct).toFixed(1) + '%';
+      bar.classList.toggle('over', pct > 100);
+      $('cc-goal-hint').textContent = '기준: ' + ccBasisLabel();
+      let goalText = formatNumber(basisChars) + ' / ' + formatNumber(goal) + '자 (' + Math.round(pct) + '%)';
+      goalText += pct > 100
+        ? ' · ' + formatNumber(basisChars - goal) + '자 초과'
+        : ' · ' + formatNumber(goal - basisChars) + '자 남음';
+      $('cc-goal-text').textContent = goalText;
+    }
+    function ccSummary() {
+      const raw = ccInput.value;
+      const basis = ccBasis(raw);
+      const basisChars = countChars(basis);
+      const basisEuc = eucKrBytes(basis);
+      const st = smsStatus(basisEuc);
+      return [
+        '[글자수·바이트 세기] 기준: ' + ccBasisLabel(),
+        '글자 수: ' + formatNumber(basisChars) + '자 (공백 포함 ' + formatNumber(countChars(raw)) + '자 · 공백 제외 ' + formatNumber(countChars(stripAllWhitespace(raw))) + '자 · 줄바꿈 제외 ' + formatNumber(countChars(stripNewlines(raw))) + '자)',
+        'EUC-KR: ' + formatNumber(basisEuc) + ' B · UTF-8: ' + formatNumber(utf8Bytes(basis)) + ' B',
+        '단어 ' + formatNumber(countWords(raw)) + '개 · ' + formatNumber(countLines(raw)) + '줄 · 200자 원고지 ' + formatNumber(manuscriptPages(basisChars)) + '매 · 읽기 ' + formatReading(readingSeconds(basisChars)),
+        st.type + ': ' + formatNumber(basisEuc) + ' B / ' + formatNumber(st.limit) + ' B'
+      ].join('\n');
+    }
+    ccInput.addEventListener('input', updateCount);
+    ['cc-no-space', 'cc-no-newline'].forEach((id) => $(id).addEventListener('change', updateCount));
+    $('cc-goal').addEventListener('change', updateCount);
+    $('cc-copy').addEventListener('click', async () => {
+      if (ccInput.value === '') { toast('먼저 글을 입력해 주세요.'); ccInput.focus(); return; }
+      const ok = await copyText(ccSummary());
+      toast(ok ? '계산 결과를 복사했어요.' : '복사에 실패했어요. 직접 선택해 복사해 주세요.');
+    });
+    $('cc-clear').addEventListener('click', () => {
+      ccInput.value = '';
+      updateCount();
+      ccInput.focus();
+    });
+
+    // ===== ② 이미지 압축 · 리사이즈 · 변환 =====
+    const imState = { file: null, img: null, origUrl: null, outUrl: null, outBlob: null, outName: '', origW: 0, origH: 0, job: 0, debounceTimer: null };
+    const imFormat = $('im-format');
+    const imMaxw = $('im-maxw');
+    const imQuality = $('im-quality');
+
+    function imSetError(msg) { $('im-error').textContent = msg || ''; }
+    function imRevokeOut() {
+      if (imState.outUrl) { URL.revokeObjectURL(imState.outUrl); imState.outUrl = null; }
+    }
+    function imResetOutput() {
+      imState.job += 1;
+      imState.outBlob = null;
+      imState.outName = '';
+      imRevokeOut();
+      $('im-download').disabled = true;
+      $('im-status').textContent = '대기';
+      $('im-status').className = 'badge ok';
+      $('im-size').textContent = '-';
+      $('im-diff').textContent = '이미지를 선택하면 여기에 전/후 비교가 표시돼요.';
+      $('im-before').textContent = '-';
+      $('im-before-dim').textContent = '-';
+      $('im-after').textContent = '-';
+      $('im-after-dim').textContent = '-';
+      $('im-saving').textContent = '-';
+      $('im-saving-s').textContent = '원본 대비';
+      $('im-name').textContent = '-';
+      $('im-type').textContent = '-';
+      const after = $('im-thumb-after');
+      after.classList.add('hidden');
+      after.removeAttribute('src');
+      $('im-thumb-after-cap').textContent = '변환 결과';
+    }
+    function imIsImageFile(file) {
+      if (!file) return false;
+      if (file.type && file.type.indexOf('image/') === 0) return true;
+      return /\.(png|jpe?g|jfif|gif|webp|bmp|avif|svg)$/i.test(file.name || '');
+    }
+    function imLoadFile(file) {
+      imSetError('');
+      if (!file) return;
+      if (!imIsImageFile(file)) {
+        imSetError('이미지 파일만 사용할 수 있어요. (JPG · PNG · WebP · GIF 등)');
+        return;
+      }
+      if (file.size > 50 * 1024 * 1024) {
+        imSetError('50MB를 넘는 이미지는 처리하기 어려워요. 더 작은 이미지를 선택해 주세요.');
+        return;
+      }
+      if (imState.origUrl) URL.revokeObjectURL(imState.origUrl);
+      imResetOutput();
+      imState.file = file;
+      imState.img = null;
+      const url = URL.createObjectURL(file);
+      imState.origUrl = url;
+      const probe = new Image();
+      probe.onload = () => {
+        if (imState.origUrl !== url) return;
+        if (!probe.naturalWidth || !probe.naturalHeight) {
+          imSetError('이미지 크기를 읽을 수 없어요. 다른 이미지를 선택해 주세요.');
+          imState.origUrl = null;
+          URL.revokeObjectURL(url);
+          return;
+        }
+        imState.img = probe;
+        imState.origW = probe.naturalWidth;
+        imState.origH = probe.naturalHeight;
+        const beforeThumb = $('im-thumb-before');
+        beforeThumb.src = url;
+        beforeThumb.classList.remove('hidden');
+        $('im-fileinfo').textContent = '선택한 파일: ' + file.name + ' · ' + formatBytes(file.size) + ' · ' + imState.origW + ' × ' + imState.origH + 'px';
+        $('im-before').textContent = formatBytes(file.size);
+        $('im-before-dim').textContent = imState.origW + ' × ' + imState.origH + 'px · ' + (file.type || '이미지');
+        $('im-thumb-before-cap').textContent = '원본 · ' + imState.origW + ' × ' + imState.origH + 'px';
+        imProcess();
+      };
+      probe.onerror = () => {
+        if (imState.origUrl !== url) return;
+        imSetError('이미지를 불러올 수 없어요. 손상되었거나 지원하지 않는 형식입니다.');
+        imState.origUrl = null;
+        imState.file = null;
+        imState.img = null;
+        $('im-thumb-before').classList.add('hidden');
+        $('im-thumb-before').removeAttribute('src');
+        URL.revokeObjectURL(url);
+        $('im-fileinfo').textContent = '아직 선택한 이미지가 없어요.';
+        imResetOutput();
+      };
+      probe.src = url;
+    }
+    function imProcess() {
+      if (!imState.img || !imState.file) return;
+      const mime = imFormat.value;
+      const maxW = Number(imMaxw.value) || 0;
+      const qPct = Math.max(10, Math.min(100, Number(imQuality.value) || 80));
+      const target = calcTargetSize(imState.origW, imState.origH, maxW);
+      if (target.w * target.h > 80000000) {
+        imSetError('이미지가 너무 커서 브라우저에서 변환할 수 없어요. 최대 가로폭 프리셋을 선택해 주세요.');
+        return;
+      }
+      imSetError('');
+      let canvas;
+      try {
+        canvas = document.createElement('canvas');
+        canvas.width = target.w;
+        canvas.height = target.h;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('canvas context unavailable');
+        // 투명 PNG → JPEG: 투명 영역을 흰색으로 채움
+        if (mime === 'image/jpeg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, target.w, target.h);
+        }
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(imState.img, 0, 0, target.w, target.h);
+      } catch (e) {
+        imSetError('이 이미지는 브라우저에서 변환할 수 없어요. 다른 이미지나 포맷을 시도해 주세요.');
+        return;
+      }
+      const job = ++imState.job;
+      const status = $('im-status');
+      status.textContent = '변환 중…';
+      status.className = 'badge warn';
+      $('im-download').disabled = true;
+      const mimeOut = mimeInfo(mime);
+      const done = (blob) => {
+        if (job !== imState.job) return;
+        if (!blob) {
+          status.textContent = '실패';
+          status.className = 'badge danger';
+          imSetError('이 포맷으로 변환하지 못했어요. 다른 출력 포맷을 선택해 주세요.');
+          return;
+        }
+        if (blob.type !== mime) {
+          status.textContent = '미지원';
+          status.className = 'badge danger';
+          imSetError('이 브라우저에서는 ' + mimeOut.label + ' 저장을 지원하지 않아요. 다른 포맷을 선택해 주세요.');
+          return;
+        }
+        imState.outBlob = blob;
+        imState.outName = outputName(imState.file.name, mime);
+        imRevokeOut();
+        imState.outUrl = URL.createObjectURL(blob);
+        const afterThumb = $('im-thumb-after');
+        afterThumb.src = imState.outUrl;
+        afterThumb.classList.remove('hidden');
+        $('im-thumb-after-cap').textContent = '변환 결과 · ' + target.w + ' × ' + target.h + 'px · ' + formatBytes(blob.size);
+        status.textContent = '완료';
+        status.className = 'badge ok';
+        $('im-size').textContent = formatBytes(blob.size);
+        const saving = savingPercent(imState.file.size, blob.size);
+        const savingText = saving >= 0 ? saving.toFixed(1) + '% 절감' : Math.abs(saving).toFixed(1) + '% 증가';
+        $('im-diff').textContent = '원본 ' + formatBytes(imState.file.size) + ' → 결과 ' + formatBytes(blob.size) + ' · ' + savingText;
+        $('im-after').textContent = formatBytes(blob.size);
+        $('im-after-dim').textContent = target.w + ' × ' + target.h + 'px · ' + mimeOut.label + (target.resized ? ' (리사이즈)' : ' (해상도 유지)');
+        $('im-saving').textContent = savingText;
+        $('im-saving-s').textContent = '원본 ' + formatBytes(imState.file.size) + ' 대비';
+        $('im-name').textContent = imState.outName;
+        $('im-type').textContent = mimeOut.label + (mime === 'image/png' ? ' · 품질 설정 없음' : ' · 품질 ' + qPct + '%');
+        $('im-download').disabled = false;
+      };
+      try {
+        if (mime === 'image/png') canvas.toBlob(done, mime);
+        else canvas.toBlob(done, mime, qPct / 100);
+      } catch (e) {
+        status.textContent = '실패';
+        status.className = 'badge danger';
+        imSetError('변환 중 문제가 생겼어요. 다른 이미지나 포맷을 시도해 주세요.');
+      }
+    }
+    function imSyncQualityUI() {
+      const isPng = imFormat.value === 'image/png';
+      imQuality.disabled = isPng;
+      $('im-quality-val').textContent = isPng ? 'PNG는 적용 안 됨' : imQuality.value + '%';
+    }
+    function imQueueProcess() {
+      if (!imState.img) return;
+      clearTimeout(imState.debounceTimer);
+      imState.debounceTimer = setTimeout(imProcess, 120);
+    }
+    const imDrop = $('im-drop');
+    const imFile = $('im-file');
+    imDrop.addEventListener('click', () => imFile.click());
+    imDrop.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); imFile.click(); }
+    });
+    ['dragenter', 'dragover'].forEach((ev) => imDrop.addEventListener(ev, (e) => {
+      e.preventDefault();
+      imDrop.classList.add('drag');
+    }));
+    ['dragleave', 'dragend'].forEach((ev) => imDrop.addEventListener(ev, () => imDrop.classList.remove('drag')));
+    imDrop.addEventListener('drop', (e) => {
+      e.preventDefault();
+      imDrop.classList.remove('drag');
+      const files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files.length > 0) imLoadFile(files[0]);
+    });
+    imFile.addEventListener('change', () => {
+      const f = imFile.files && imFile.files[0];
+      imFile.value = '';
+      if (f) imLoadFile(f);
+    });
+    $('im-reset').addEventListener('click', () => { imFile.click(); });
+    imFormat.addEventListener('change', () => { imSyncQualityUI(); imProcess(); });
+    imMaxw.addEventListener('change', () => imProcess());
+    imQuality.addEventListener('input', () => {
+      $('im-quality-val').textContent = imQuality.value + '%';
+      imQueueProcess();
+    });
+    $('im-download').addEventListener('click', () => {
+      if (!imState.outBlob || !imState.outUrl) return;
+      const a = document.createElement('a');
+      a.href = imState.outUrl;
+      a.download = imState.outName || 'image-compressed';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      toast('다운로드를 시작했어요: ' + imState.outName);
+    });
+
+    // ===== ③ 텍스트 정리 · 변환기 =====
+    const tcInput = $('tc-input');
+    let tcUndoSnapshot = null;
+    function tcSetStatus(msg) { $('tc-status').textContent = msg; }
+    function tcUpdateMeta() {
+      $('tc-count').textContent = formatNumber(countChars(tcInput.value)) + '자 · ' + formatNumber(countLines(tcInput.value)) + '줄';
+      $('tc-undo').disabled = tcUndoSnapshot === null;
+    }
+    function tcApply(label, fn) {
+      const current = tcInput.value;
+      if (current === '') { tcSetStatus('먼저 정리할 텍스트를 입력해 주세요.'); tcInput.focus(); return; }
+      let next;
+      try {
+        next = fn(current);
+      } catch (e) {
+        tcSetStatus(label + ' 실패: ' + (e && e.message ? e.message : '알 수 없는 오류'));
+        return;
+      }
+      if (next === current) { tcSetStatus(label + ': 바뀐 내용이 없어요.'); return; }
+      tcUndoSnapshot = current;
+      tcInput.value = next;
+      tcUpdateMeta();
+      tcSetStatus(label + ' 완료 — ' + formatNumber(countLines(current)) + '줄 → ' + formatNumber(countLines(next)) + '줄 (' + formatNumber(countChars(current)) + '자 → ' + formatNumber(countChars(next)) + '자)');
+    }
+    const tcActions = {
+      empty: { label: '빈 줄 제거', fn: (t) => removeEmptyLines(t) },
+      dedupe: { label: '중복 줄 제거', fn: (t) => removeDuplicateLines(t) },
+      trim: { label: '줄 앞뒤 공백 제거', fn: (t) => trimLines(t) },
+      spaces: { label: '연속 공백 1칸 정리', fn: (t) => collapseSpaces(t) },
+      'sort-asc': { label: '오름차순 정렬', fn: (t) => sortLines(t, 'asc') },
+      'sort-desc': { label: '내림차순 정렬', fn: (t) => sortLines(t, 'desc') },
+      affix: {
+        label: '접두사·접미사·번호 적용',
+        fn: (t) => addAffix(t, { prefix: $('tc-prefix').value, suffix: $('tc-suffix').value, number: $('tc-number').checked })
+      },
+      upper: { label: '전체 대문자', fn: (t) => toUpperText(t) },
+      lower: { label: '전체 소문자', fn: (t) => toLowerText(t) },
+      title: { label: '단어 첫 글자 대문자', fn: (t) => toTitleText(t) },
+      replace: {
+        label: '찾아 바꾸기',
+        fn: (t) => {
+          const find = $('tc-find').value;
+          const repl = $('tc-replace').value;
+          if ($('tc-regex').checked) return replaceRegex(t, find, repl);
+          return replaceLiteral(t, find, repl);
+        }
+      }
+    };
+    $$('[data-tc]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.tc;
+        const act = tcActions[key];
+        if (!act) return;
+        if (key === 'affix') {
+          const prefix = $('tc-prefix').value;
+          const suffix = $('tc-suffix').value;
+          const number = $('tc-number').checked;
+          if (!prefix && !suffix && !number) {
+            tcSetStatus('접두사·접미사·줄 번호 중 하나 이상을 입력하거나 체크해 주세요.');
+            return;
+          }
+        }
+        if (key === 'replace' && $('tc-find').value === '') {
+          tcSetStatus('찾을 텍스트를 입력해 주세요.');
+          $('tc-find').focus();
+          return;
+        }
+        tcApply(act.label, act.fn);
+      });
+    });
+    $('tc-undo').addEventListener('click', () => {
+      if (tcUndoSnapshot === null) return;
+      tcInput.value = tcUndoSnapshot;
+      tcUndoSnapshot = null;
+      tcUpdateMeta();
+      tcSetStatus('직전 상태로 되돌렸어요. (실행 취소는 1단계까지)');
+    });
+    $('tc-copy').addEventListener('click', async () => {
+      if (tcInput.value === '') { toast('복사할 텍스트가 없어요.'); return; }
+      const ok = await copyText(tcInput.value);
+      toast(ok ? '텍스트를 복사했어요.' : '복사에 실패했어요. 직접 선택해 복사해 주세요.');
+    });
+    $('tc-clear').addEventListener('click', () => {
+      if (tcInput.value !== '') {
+        tcUndoSnapshot = tcInput.value;
+        tcInput.value = '';
+        tcUpdateMeta();
+        tcSetStatus('입력창을 비웠어요. 실행 취소로 되돌릴 수 있어요.');
+      } else {
+        tcSetStatus('이미 비어 있어요.');
+      }
+    });
+    tcInput.addEventListener('input', tcUpdateMeta);
+
+    // ===== ④ 안전한 비밀번호 생성기 · 강도 체크 =====
+    const pwLength = $('pw-length');
+    function pwOptions() {
+      return {
+        lower: $('pw-lower').checked,
+        upper: $('pw-upper').checked,
+        digits: $('pw-digits').checked,
+        symbols: $('pw-symbols').checked,
+        noAmbiguous: $('pw-noamb').checked
+      };
+    }
+    function pwRenderStrength(length, poolSize) {
+      const bits = entropyBits(length, poolSize);
+      const st = strengthOf(bits);
+      const badge = $('pw-label');
+      badge.textContent = st.label;
+      badge.className = 'badge ' + (st.level === 'weak' ? 'danger' : st.level === 'mid' ? 'warn' : 'ok');
+      $('pw-entropy').textContent = bits.toFixed(1) + ' bits';
+      $('pw-entropy-sub').textContent = '길이 ' + length + ' × log₂(문자 풀 ' + poolSize + ')';
+      const fill = $('pw-bar-fill');
+      fill.style.width = Math.min(100, (bits / 128) * 100).toFixed(1) + '%';
+      fill.className = st.level;
+      $('pw-pool').textContent = poolSize + '개';
+      $('pw-combos').textContent = poolSize + '^' + length + ' ≈ 10^' + (bits * Math.log10(2)).toFixed(1);
+      $('pw-bits').textContent = bits.toFixed(1) + ' bits';
+      $('pw-strength').textContent = st.label;
+    }
+    function pwGenerate() {
+      const length = Math.max(8, Math.min(64, Math.floor(Number(pwLength.value) || 16)));
+      $('pw-length-val').textContent = length + '자';
+      const opts = pwOptions();
+      const pool = buildPool(opts);
+      const out = $('pw-out');
+      if (!pool) {
+        out.textContent = '문자셋을 하나 이상 선택하세요';
+        $('pw-copy').disabled = true;
+        $('pw-charset').textContent = '문자 풀 0개 — 최소 하나의 문자셋을 선택해야 해요.';
+        pwRenderStrength(length, 0);
+        return;
+      }
+      if (!(window.crypto && typeof window.crypto.getRandomValues === 'function')) {
+        out.textContent = '이 브라우저에서는 보안 난수(crypto.getRandomValues)를 사용할 수 없어요.';
+        $('pw-copy').disabled = true;
+        return;
+      }
+      const pw = generatePassword(length, pool, (buf) => window.crypto.getRandomValues(buf));
+      out.textContent = pw;
+      $('pw-copy').disabled = false;
+      $('pw-charset').textContent = '문자 풀 ' + pool.length + '개 · 헷갈리는 문자(0 O 1 l I) ' + (opts.noAmbiguous ? '제외' : '포함') + ' · 거절 샘플링으로 편향 없이 뽑아요';
+      pwRenderStrength(length, pool.length);
+    }
+    pwLength.addEventListener('input', pwGenerate);
+    $$('.pw-opt').forEach((cb) => cb.addEventListener('change', () => {
+      if (!buildPool(pwOptions())) {
+        cb.checked = true;
+        toast('문자셋을 하나 이상 선택해야 해요.');
+      }
+      pwGenerate();
+    }));
+    $('pw-regen').addEventListener('click', pwGenerate);
+    $('pw-copy').addEventListener('click', async () => {
+      const pw = $('pw-out').textContent;
+      if (!pw || $('pw-copy').disabled) return;
+      const ok = await copyText(pw);
+      toast(ok ? '비밀번호를 복사했어요. 안전한 곳에 보관하세요.' : '복사에 실패했어요. 비밀번호를 길게 눌러 복사해 주세요.');
+    });
+
+    // ===== 초기화 =====
+    updateCount();
+    imSyncQualityUI();
+    tcUpdateMeta();
+    pwGenerate();
+    if (location.hash) activateTab(location.hash.replace('#', ''));
+
+    // 테스트·검증용 순수 함수 노출
+    window.__goodTools = {
+      countChars, stripAllWhitespace, stripNewlines, utf8Bytes, eucKrBytes, countWords, countLines,
+      manuscriptPages, readingSeconds, formatReading, smsStatus, formatBytes, calcTargetSize,
+      savingPercent, outputName, removeEmptyLines, removeDuplicateLines, trimLines, collapseSpaces,
+      sortLines, addAffix, toUpperText, toLowerText, toTitleText, replaceLiteral, replaceRegex,
+      buildPool, randomIntBelow, generatePassword, entropyBits, strengthOf, PW_SETS, PW_AMBIGUOUS
+    };
+  </script>
+</body>
+</html>
