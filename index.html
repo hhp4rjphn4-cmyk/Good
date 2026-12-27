@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2027 급여·생활 계산기</title>
+  <meta name="description" content="2027년 확정 국민연금 10%, 건강보험 7.19% 동결, 장기요양 13.90%, 최저임금 10,700원을 반영한 무료 연봉 실수령액·주휴수당·전월세·예적금 계산기" />
+  <link rel="canonical" href="https://hhp4rjphn4-cmyk.github.io/" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="2027 급여·생활 계산기" />
+  <meta property="og:title" content="2027 급여·생활 계산기" />
+  <meta property="og:description" content="2027년 확정 국민연금 10%, 건강보험 7.19% 동결, 장기요양 13.90%, 최저임금 10,700원을 반영한 무료 연봉 실수령액·주휴수당·전월세·예적금 계산기" />
+  <meta property="og:url" content="https://hhp4rjphn4-cmyk.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="2027 급여·생활 계산기" />
+  <meta name="twitter:description" content="2027년 확정 국민연금 10%, 건강보험 7.19% 동결, 장기요양 13.90%, 최저임금 10,700원을 반영한 무료 연봉 실수령액·주휴수당·전월세·예적금 계산기" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 급여·생활 계산기",
+    "url": "https://hhp4rjphn4-cmyk.github.io/",
+    "description": "2027년 확정 국민연금 10%, 건강보험 7.19% 동결, 장기요양 13.90%, 최저임금 10,700원을 반영한 무료 연봉 실수령액·주휴수당·전월세 전환·예적금 만기 이자 계산기",
+    "inLanguage": "ko-KR",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "웹 브라우저 (모바일·데스크톱)",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    },
+    "featureList": [
+      "2027 연봉 실수령액 계산기 (2026년 대비 비교, 고용보험 1.0% 입법예고안 토글)",
+      "2027 시급·주휴수당 계산기 (최저시급 10,700원, 3.3% 원천징수 옵션)",
+      "전월세 전환 계산기 (보증금↔월세 양방향)",
+      "예적금 만기 이자 계산기 (단리, 15.4%·9.5%·비과세)"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --good: #059669;
+      --good-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --radius: 16px;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --ink: #f8fafc;
+        --muted: #94a3b8;
+        --line: #334155;
+        --accent: #60a5fa;
+        --accent-soft: rgba(96, 165, 250, 0.14);
+        --good: #34d399;
+        --good-soft: rgba(52, 211, 153, 0.14);
+        --warn: #fbbf24;
+        --warn-soft: rgba(251, 191, 36, 0.14);
+        --shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 16px 14px calc(32px + env(safe-area-inset-bottom));
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    header { margin-bottom: 16px; }
+    h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 13px; margin: 0; }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin: 14px 0 16px;
+    }
+    .tab {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      transition: all 0.15s ease;
+    }
+    .tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .field label span.hint { color: var(--muted); font-weight: 400; font-size: 12px; }
+    input[type="number"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 16px;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: inherit;
+    }
+    input[type="number"]:focus, select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 0;
+    }
+    .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .chip:active { transform: scale(0.97); }
+    .toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink);
+      margin: 6px 0 0;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .result-hero {
+      background: var(--accent-soft);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .result-label { font-size: 12px; color: var(--accent); font-weight: 700; }
+    .result-big { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 2px 0; }
+    .result-diff { font-size: 13px; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+    .badge.ok { background: var(--good-soft); color: var(--good); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 9px 4px; border-bottom: 1px solid var(--line); text-align: left; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.total td { font-weight: 800; border-bottom: none; border-top: 2px solid var(--line); }
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-top: 12px;
+    }
+    .note strong { color: var(--ink); }
+    .sources { font-size: 12px; color: var(--muted); }
+    .sources ul { padding-left: 16px; margin: 6px 0 0; }
+    .sources li { margin-bottom: 4px; }
+    @media (max-width: 480px) {
+      .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .row2 { grid-template-columns: 1fr; }
+      .result-big { font-size: 26px; }
+    }
+  </style>
+  <style>
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 10px;
+      margin: 4px 0 8px;
+      padding: 10px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .foot a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+    .foot a:hover { color: var(--accent); }
+    .foot span.sep { opacity: 0.6; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>2027 급여·생활 계산기</h1>
+      <p class="sub">2026년 12월 27일 기준 공식 고시 반영 · 모든 계산은 기기 안에서만 처리돼요</p>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="salary" type="button">연봉 실수령</button>
+      <button class="tab" data-tab="wage" type="button">시급·주휴</button>
+      <button class="tab" data-tab="rent" type="button">전월세 전환</button>
+      <button class="tab" data-tab="saving" type="button">예적금 이자</button>
+    </div>
+
+    <!-- 1. 2027 연봉 실수령액 계산기 -->
+    <section class="panel active" id="panel-salary">
+      <div class="card">
+        <div class="field">
+          <label for="annual">세전 연봉 (만 원)<span class="hint">월급 × 12</span></label>
+          <input id="annual" type="number" min="0" step="100" value="3600" inputmode="numeric" />
+          <div class="chips">
+            <button class="chip" type="button" data-annual="2684">최저(2,684만)</button>
+            <button class="chip" type="button" data-annual="3600">3,600만</button>
+            <button class="chip" type="button" data-annual="4800">4,800만</button>
+            <button class="chip" type="button" data-annual="6000">6,000만</button>
+            <button class="chip" type="button" data-annual="8000">8,000만</button>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="nontax">월 비과세액 (원)<span class="hint">식대 기본 20만</span></label>
+            <input id="nontax" type="number" min="0" step="10000" value="200000" inputmode="numeric" />
+          </div>
+          <div class="field">
+            <label for="dependents">부양가족 수 (본인 포함)</label>
+            <select id="dependents">
+              <option value="1" selected>1명 (본인)</option>
+              <option value="2">2명</option>
+              <option value="3">3명</option>
+              <option value="4">4명</option>
+              <option value="5">5명</option>
+            </select>
+          </div>
+        </div>
+        <label class="toggle">
+          <input id="eiDraft" type="checkbox" />
+          <span>고용보험 인상안(근로자 1.0%, 공포 대기) 반영해서 보기</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <div class="result-hero">
+          <div class="result-label">2027년 예상 월 실수령액</div>
+          <div class="result-big" id="sal-net">-</div>
+          <div class="result-diff" id="sal-diff">-</div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>항목</th><th class="num">2026년</th><th class="num">2027년</th></tr>
+          </thead>
+          <tbody id="sal-rows"></tbody>
+        </table>
+        <p class="note">
+          <strong>적용 요율 안내</strong>: 국민연금 근로자 5.0%(상한 659만/하한 41만 원)<span class="badge ok">확정</span>,
+          건강보험 3.595% 동결<span class="badge ok">확정</span>,
+          장기요양 건보료의 13.90%(소득 대비 0.9994%)<span class="badge ok">의결</span>,
+          고용보험 현행 0.9%<span class="badge warn">1.0% 공포 대기</span>.<br />
+          ※ 소득세·지방소득세는 2027년 근로소득 간이세액표 미공표로 소득세법 연말정산 산식 기준 월 추정치(참고용)입니다. 실제 급여명세서와 차이가 있을 수 있습니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. 2027 시급·주휴수당 계산기 -->
+    <section class="panel" id="panel-wage">
+      <div class="card">
+        <div class="field">
+          <label for="hourly">시급 (원)<span class="hint">2027 최저시급 10,700원</span></label>
+          <input id="hourly" type="number" min="0" step="100" value="10700" inputmode="numeric" />
+          <div class="chips">
+            <button class="chip" type="button" data-hourly="10700">2027 최저 10,700</button>
+            <button class="chip" type="button" data-hourly="9630">수습 90% 9,630</button>
+            <button class="chip" type="button" data-hourly="12000">12,000</button>
+            <button class="chip" type="button" data-hourly="15000">15,000</button>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="hoursPerDay">하루 근무시간</label>
+            <input id="hoursPerDay" type="number" min="1" max="16" step="0.5" value="8" inputmode="decimal" />
+          </div>
+          <div class="field">
+            <label for="daysPerWeek">주 근무일수</label>
+            <select id="daysPerWeek">
+              <option value="1">주 1일</option>
+              <option value="2">주 2일</option>
+              <option value="3">주 3일</option>
+              <option value="4">주 4일</option>
+              <option value="5" selected>주 5일</option>
+              <option value="6">주 6일</option>
+              <option value="7">주 7일</option>
+            </select>
+          </div>
+        </div>
+        <label class="toggle">
+          <input id="tax33" type="checkbox" />
+          <span>3.3% 원천징수 적용해서 보기 (프리랜서 등)</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <div class="result-hero">
+          <div class="result-label">예상 월급 (4.345주 기준, 세전)</div>
+          <div class="result-big" id="wage-month">-</div>
+          <div class="result-diff" id="wage-meta">-</div>
+        </div>
+        <table>
+          <tbody id="wage-rows"></tbody>
+        </table>
+        <p class="note">
+          ※ 주 소정근로시간이 <strong>15시간 이상</strong>이고 개근하면 주휴수당이 발생합니다(최대 주 40시간 기준 주휴 8시간). 2027년 최저임금 고시 월 환산액(209시간)은 <strong>2,236,300원</strong>입니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. 전월세 전환 계산기 -->
+    <section class="panel" id="panel-rent">
+      <div class="card">
+        <div class="field">
+          <label for="rentMode">계산 방향</label>
+          <select id="rentMode">
+            <option value="toMonthly" selected>전세/보증금 → 월세로 바꾸기</option>
+            <option value="toDeposit">월세 → 전세보증금으로 바꾸기</option>
+          </select>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="rentBase" id="rentBaseLabel">전환할 보증금 (만 원)</label>
+            <input id="rentBase" type="number" min="0" step="100" value="5000" inputmode="numeric" />
+          </div>
+          <div class="field">
+            <label for="convRate">전월세 전환율 (연 %)</label>
+            <input id="convRate" type="number" min="0.1" max="20" step="0.1" value="5.0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="chips">
+          <button class="chip" type="button" data-rate="4.5">4.5%</button>
+          <button class="chip" type="button" data-rate="5.0">5.0%</button>
+          <button class="chip" type="button" data-rate="5.5">5.5%</button>
+          <button class="chip" type="button" data-rate="6.0">6.0%</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="result-hero">
+          <div class="result-label" id="rent-result-label">예상 월세</div>
+          <div class="result-big" id="rent-result">-</div>
+          <div class="result-diff" id="rent-sub">-</div>
+        </div>
+        <p class="note">
+          ※ 월세 = 전환 보증금 × 전환율 ÷ 12. 법정 전월세 전환율 상한은 한국은행 기준금리 + 연 2.0%p(주택임대차보호법 시행령)이므로 계약 전 현재 기준금리를 꼭 확인하세요.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. 예적금 만기 이자 계산기 -->
+    <section class="panel" id="panel-saving">
+      <div class="card">
+        <div class="row2">
+          <div class="field">
+            <label for="savType">상품 종류</label>
+            <select id="savType">
+              <option value="installment" selected>정액 적금 (매월 납입)</option>
+              <option value="deposit">정기 예금 (한 번에 예치)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="savTax">과세 유형</label>
+            <select id="savTax">
+              <option value="0.154" selected>일반과세 (15.4%)</option>
+              <option value="0.095">세금우대 (9.5%)</option>
+              <option value="0">비과세 (0%)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="savAmount" id="savAmountLabel">월 납입금 (만 원)</label>
+            <input id="savAmount" type="number" min="1" step="10" value="50" inputmode="numeric" />
+          </div>
+          <div class="field">
+            <label for="savMonths">가입 기간 (개월)</label>
+            <input id="savMonths" type="number" min="1" max="120" step="1" value="12" inputmode="numeric" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="savRate">연 금리 (%)</label>
+          <input id="savRate" type="number" min="0" max="20" step="0.1" value="3.5" inputmode="decimal" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="result-hero">
+          <div class="result-label">세후 만기 수령액 (단리 기준)</div>
+          <div class="result-big" id="sav-total">-</div>
+          <div class="result-diff" id="sav-sub">-</div>
+        </div>
+        <table>
+          <tbody id="sav-rows"></tbody>
+        </table>
+        <p class="note">
+          ※ 월 단위 단리 단순 계산입니다. 은행별 일수 계산, 우대금리 조건, 복리 적용 여부에 따라 실제 수령액은 달라질 수 있습니다.
+        </p>
+      </div>
+    </section>
+
+    <div class="card sources">
+      <strong>공식 근거 및 안내 (2026-12-27 확인)</strong>
+      <ul>
+        <li>최저임금: 고용노동부고시 제2026-60호 (2027년 시급 10,700원 · 월 209시간 2,236,300원)</li>
+        <li>국민연금: 국민연금법 개정 (2026년 9.5% → 2027년 10.0%, 근로자 5.0%, 기준소득월액 41만~659만 원)</li>
+        <li>건강보험·장기요양: 건정심 2027년 7.19% 동결 / 국무회의 의결 0.9994%(건보료의 13.90%)</li>
+        <li>본 계산기 결과는 참고용 추정치이며 세무·법률 자문이 아닙니다.</li>
+      </ul>
+    </div>
+    <footer class="foot">
+      <a href="about.html">사이트 안내 · 공식 근거</a><span class="sep">·</span>
+      <a href="privacy.html">개인정보처리방침</a><span class="sep">·</span>
+      <a href="https://github.com/hhp4rjphn4-cmyk/hhp4rjphn4-cmyk.github.io/issues" rel="noopener">오류 제보</a>
+    </footer>
+  </div>
+
+  <script>
+    const fmt = (n) => Math.round(n).toLocaleString('ko-KR') + '원';
+    const floor10 = (n) => Math.floor((n + 1e-6) / 10) * 10;
+
+    // 탭 전환
+    document.querySelectorAll('.tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // 근로소득세 연말정산 추정(소득세법 제47·50·55·59·59의4조 간략 반영)
+    function estimateMonthlyIncomeTax(annualTaxable, dependents) {
+      let earnDed = 0;
+      if (annualTaxable <= 5000000) earnDed = annualTaxable * 0.7;
+      else if (annualTaxable <= 15000000) earnDed = 3500000 + (annualTaxable - 5000000) * 0.4;
+      else if (annualTaxable <= 45000000) earnDed = 7500000 + (annualTaxable - 15000000) * 0.15;
+      else if (annualTaxable <= 100000000) earnDed = 12000000 + (annualTaxable - 45000000) * 0.05;
+      else earnDed = 14750000 + (annualTaxable - 100000000) * 0.02;
+      earnDed = Math.min(earnDed, 20000000);
+
+      const personalDed = dependents * 1500000;
+      const base = Math.max(0, annualTaxable - earnDed - personalDed);
+
+      let tax = 0;
+      if (base <= 14000000) tax = base * 0.06;
+      else if (base <= 50000000) tax = base * 0.15 - 1260000;
+      else if (base <= 88000000) tax = base * 0.24 - 5760000;
+      else if (base <= 150000000) tax = base * 0.35 - 15440000;
+      else if (base <= 300000000) tax = base * 0.38 - 19940000;
+      else if (base <= 500000000) tax = base * 0.40 - 25940000;
+      else if (base <= 1000000000) tax = base * 0.42 - 35940000;
+      else tax = base * 0.45 - 65940000;
+
+      // 근로소득세액공제
+      let credit = tax <= 1300000 ? tax * 0.55 : 715000 + (tax - 1300000) * 0.3;
+      let limit = 740000;
+      if (annualTaxable > 120000000) limit = 200000;
+      else if (annualTaxable > 70000000) limit = 500000;
+      else if (annualTaxable > 33000000) limit = 660000;
+      credit = Math.min(credit, limit);
+
+      const finalIncomeTax = Math.max(0, tax - credit - 130000);
+      const localTax = finalIncomeTax * 0.1;
+      return {
+        income: Math.floor(finalIncomeTax / 12 / 10) * 10,
+        local: Math.floor(localTax / 12 / 10) * 10,
+      };
+    }
+
+    function calcSalaryYear(monthlyGross, monthlyNontax, dependents, year, useEiDraft) {
+      const taxable = Math.max(0, monthlyGross - monthlyNontax);
+      const npBase = Math.min(6590000, Math.max(410000, Math.floor(taxable / 1000) * 1000));
+      const npRate = year === 2027 ? 0.05 : 0.0475;
+      const hiRate = 0.03595;
+      const ltcRatio = year === 2027 ? 0.1390 : 0.1314;
+      const eiRate = year === 2027 && useEiDraft ? 0.01 : 0.009;
+
+      const np = floor10(taxable > 0 ? npBase * npRate : 0);
+      const hi = floor10(taxable * hiRate);
+      const ltc = floor10(hi * ltcRatio);
+      const ei = floor10(taxable * eiRate);
+      const annualTaxable = taxable * 12;
+      const taxes = estimateMonthlyIncomeTax(annualTaxable, dependents);
+      const insSum = np + hi + ltc + ei;
+      const totalDed = insSum + taxes.income + taxes.local;
+      return {
+        gross: monthlyGross,
+        taxable,
+        np, hi, ltc, ei, insSum,
+        income: taxes.income,
+        local: taxes.local,
+        totalDed,
+        net: monthlyGross - totalDed,
+      };
+    }
+
+    function updateSalary() {
+      const annual = Math.max(0, Number(document.getElementById('annual').value) || 0) * 10000;
+      const nontax = Math.max(0, Number(document.getElementById('nontax').value) || 0);
+      const dep = Number(document.getElementById('dependents').value) || 1;
+      const eiDraft = document.getElementById('eiDraft').checked;
+      const monthly = annual / 12;
+
+      const r26 = calcSalaryYear(monthly, nontax, dep, 2026, false);
+      const r27 = calcSalaryYear(monthly, nontax, dep, 2027, eiDraft);
+      const diff = r27.net - r26.net;
+
+      document.getElementById('sal-net').textContent = fmt(r27.net);
+      document.getElementById('sal-diff').textContent =
+        `2026년(${fmt(r26.net)}) 대비 월 ${diff >= 0 ? '+' : ''}${Math.round(diff).toLocaleString('ko-KR')}원 (4대보험 ${r27.insSum - r26.insSum >= 0 ? '+' : ''}${(r27.insSum - r26.insSum).toLocaleString('ko-KR')}원)`;
+
+      const rows = [
+        ['세전 월급', r26.gross, r27.gross],
+        ['국민연금 (4.75%→5.0%)', r26.np, r27.np],
+        ['건강보험 (3.595% 동결)', r26.hi, r27.hi],
+        ['장기요양 (13.14%→13.90%)', r26.ltc, r27.ltc],
+        [`고용보험 (${eiDraft ? '0.9%→1.0%안' : '0.9%'})`, r26.ei, r27.ei],
+        ['소득세 (추정)', r26.income, r27.income],
+        ['지방소득세 (추정)', r26.local, r27.local],
+        ['공제 합계', r26.totalDed, r27.totalDed],
+      ];
+      document.getElementById('sal-rows').innerHTML =
+        rows.map(([k, a, b]) => `<tr><td>${k}</td><td class="num">${fmt(a)}</td><td class="num">${fmt(b)}</td></tr>`).join('') +
+        `<tr class="total"><td>월 실수령액</td><td class="num">${fmt(r26.net)}</td><td class="num">${fmt(r27.net)}</td></tr>`;
+    }
+
+    document.querySelectorAll('[data-annual]').forEach((c) => {
+      c.addEventListener('click', () => {
+        document.getElementById('annual').value = c.dataset.annual;
+        updateSalary();
+      });
+    });
+    ['annual', 'nontax', 'dependents', 'eiDraft'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateSalary);
+      document.getElementById(id).addEventListener('change', updateSalary);
+    });
+
+    // 2. 시급·주휴수당
+    function updateWage() {
+      const hourly = Math.max(0, Number(document.getElementById('hourly').value) || 0);
+      const hpd = Math.max(0, Number(document.getElementById('hoursPerDay').value) || 0);
+      const dpw = Number(document.getElementById('daysPerWeek').value) || 0;
+      const tax33 = document.getElementById('tax33').checked;
+
+      const weeklyHours = hpd * dpw;
+      const holidayHours = weeklyHours >= 15 ? Math.min(weeklyHours, 40) / 5 : 0;
+      const weeklyBase = weeklyHours * hourly;
+      const weeklyHoliday = holidayHours * hourly;
+      const weeklyTotal = weeklyBase + weeklyHoliday;
+      const monthGross = weeklyTotal * 4.345;
+      const tax = tax33 ? floor10(monthGross * 0.033) : 0;
+      const monthNet = monthGross - tax;
+
+      document.getElementById('wage-month').textContent = fmt(tax33 ? monthNet : monthGross);
+      document.getElementById('wage-meta').textContent =
+        `주 ${weeklyHours}시간 근무 · ${holidayHours > 0 ? `주휴 ${holidayHours.toFixed(1)}시간 포함` : '주 15시간 미만(주휴 없음)'}${hourly < 10700 ? ' · 2027 최저시급(10,700원) 미만' : ''}`;
+
+      const rows = [
+        ['일급', fmt(hpd * hourly)],
+        ['주급 (기본)', fmt(weeklyBase)],
+        ['주휴수당 (주)', fmt(weeklyHoliday)],
+        ['주급 합계', fmt(weeklyTotal)],
+        ['월 환산 세전 (×4.345주)', fmt(monthGross)],
+      ];
+      if (tax33) {
+        rows.push(['3.3% 원천징수', '-' + fmt(tax)]);
+        rows.push(['예상 실수령', fmt(monthNet)]);
+      }
+      document.getElementById('wage-rows').innerHTML = rows
+        .map(([k, v], i) => `<tr class="${i === rows.length - 1 ? 'total' : ''}"><td>${k}</td><td class="num">${v}</td></tr>`)
+        .join('');
+    }
+    document.querySelectorAll('[data-hourly]').forEach((c) => {
+      c.addEventListener('click', () => {
+        document.getElementById('hourly').value = c.dataset.hourly;
+        updateWage();
+      });
+    });
+    ['hourly', 'hoursPerDay', 'daysPerWeek', 'tax33'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateWage);
+      document.getElementById(id).addEventListener('change', updateWage);
+    });
+
+    // 3. 전월세 전환
+    function updateRent() {
+      const mode = document.getElementById('rentMode').value;
+      const val = Math.max(0, Number(document.getElementById('rentBase').value) || 0) * 10000;
+      const rate = Math.max(0.01, Number(document.getElementById('convRate').value) || 5) / 100;
+      const lbl = document.getElementById('rentBaseLabel');
+      const outLbl = document.getElementById('rent-result-label');
+      const out = document.getElementById('rent-result');
+      const sub = document.getElementById('rent-sub');
+
+      if (mode === 'toMonthly') {
+        lbl.textContent = '전환할 보증금 (만 원)';
+        outLbl.textContent = '예상 월세';
+        const m = (val * rate) / 12;
+        out.textContent = fmt(m);
+        sub.textContent = `연 이자 환산 ${fmt(val * rate)} (전환율 ${(rate * 100).toFixed(1)}%)`;
+      } else {
+        lbl.textContent = '월세 (만 원)';
+        outLbl.textContent = '전환되는 보증금';
+        const d = (val * 12) / rate;
+        out.textContent = `${Math.round(d / 10000).toLocaleString('ko-KR')}만 원`;
+        sub.textContent = `정확히 ${fmt(d)} (전환율 ${(rate * 100).toFixed(1)}%)`;
+      }
+    }
+    document.querySelectorAll('[data-rate]').forEach((c) => {
+      c.addEventListener('click', () => {
+        document.getElementById('convRate').value = c.dataset.rate;
+        updateRent();
+      });
+    });
+    ['rentMode', 'rentBase', 'convRate'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateRent);
+      document.getElementById(id).addEventListener('change', updateRent);
+    });
+
+    // 4. 예적금 이자
+    function updateSaving() {
+      const type = document.getElementById('savType').value;
+      const taxRate = Number(document.getElementById('savTax').value);
+      const amount = Math.max(0, Number(document.getElementById('savAmount').value) || 0) * 10000;
+      const months = Math.max(1, Number(document.getElementById('savMonths').value) || 1);
+      const rate = Math.max(0, Number(document.getElementById('savRate').value) || 0) / 100;
+
+      document.getElementById('savAmountLabel').textContent =
+        type === 'installment' ? '월 납입금 (만 원)' : '예치 원금 (만 원)';
+
+      let principal = 0;
+      let grossInterest = 0;
+      if (type === 'installment') {
+        principal = amount * months;
+        grossInterest = amount * ((months * (months + 1)) / 2) * (rate / 12);
+      } else {
+        principal = amount;
+        grossInterest = amount * rate * (months / 12);
+      }
+      const tax = Math.floor(grossInterest * taxRate);
+      const netInterest = Math.round(grossInterest) - tax;
+      const total = principal + netInterest;
+
+      document.getElementById('sav-total').textContent = fmt(total);
+      document.getElementById('sav-sub').textContent = `세후 이자 ${fmt(netInterest)} · 세전 이자 ${fmt(grossInterest)}`;
+      document.getElementById('sav-rows').innerHTML = [
+        ['원금 합계', fmt(principal)],
+        ['세전 이자', fmt(grossInterest)],
+        [`이자 세금 (${(taxRate * 100).toFixed(1)}%)`, '-' + fmt(tax)],
+        ['세후 수령액', fmt(total)],
+      ].map(([k, v], i) => `<tr class="${i === 3 ? 'total' : ''}"><td>${k}</td><td class="num">${v}</td></tr>`).join('');
+    }
+    ['savType', 'savTax', 'savAmount', 'savMonths', 'savRate'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateSaving);
+      document.getElementById(id).addEventListener('change', updateSaving);
+    });
+
+    updateSalary();
+    updateWage();
+    updateRent();
+    updateSaving();
+  </script>
+</body>
+</html>

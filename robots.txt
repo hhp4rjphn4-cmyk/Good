@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hhp4rjphn4-cmyk.github.io/sitemap.xml
