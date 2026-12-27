@@ -1,6 +1,6 @@
 # 2027 급여·생활 계산기
 
-사이트 주소: https://hhp4rjphn4-cmyk.github.io/
+사이트 주소: https://hhp4rjphn4-cmyk.github.io/Good/
 
 2026년 12월 27일 확인 공식 고시 기준 정적 계산기 허브입니다. GitHub Pages(무료)로 제공되는 회원가입 없는 정적 사이트이며, 모든 계산은 사용자 브라우저 안에서만 처리됩니다.
 
