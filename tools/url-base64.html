@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>URL · Base64 인코더/디코더 (한글 UTF-8 안전) — 무료 웹 도구 | 2027 급여·생활 계산기</title>
+  <meta name="description" content="서버 전송 없이 브라우저 안에서만 동작하는 무료 URL 인코딩/디코딩 및 Base64(한글·이모지 UTF-8 안전, URL-safe 지원) 변환기." />
+  <link rel="canonical" href="https://hhp4rjphn4-cmyk.github.io/Good/tools/url-base64.html" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="2027 급여·생활 계산기" />
+  <meta property="og:title" content="URL · Base64 인코더/디코더 (한글 UTF-8 안전)" />
+  <meta property="og:description" content="한글·이모지가 깨지지 않는 UTF-8 기반 Base64 및 URL 인코딩/디코딩 무료 도구. 100% 기기 내 브라우저 처리." />
+  <meta property="og:url" content="https://hhp4rjphn4-cmyk.github.io/Good/tools/url-base64.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="URL · Base64 인코더/디코더 — 무료 웹 도구" />
+  <meta name="twitter:description" content="서버 전송 0% UTF-8 한글 안전 URL·Base64 변환기." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "URL · Base64 인코더/디코더",
+    "url": "https://hhp4rjphn4-cmyk.github.io/Good/tools/url-base64.html",
+    "description": "서버 전송 없이 브라우저 안에서 URL 퍼센트 인코딩/디코딩과 UTF-8 한글·이모지 안전 Base64(표준 및 URL-safe) 변환을 지원하는 무료 웹 도구입니다.",
+    "inLanguage": "ko-KR",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "웹 브라우저 (모바일·데스크톱)",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "2027 급여·생활 계산기",
+      "url": "https://hhp4rjphn4-cmyk.github.io/Good/"
+    },
+    "featureList": [
+      "URL 인코딩/디코딩 (encodeURIComponent · 전체 URI 모드 · + 공백 변환 지원)",
+      "Base64 UTF-8 인코딩/디코딩 (한글·이모지 깨짐 방지)",
+      "URL-safe Base64(-, _ 치환 및 = 패딩 생략) 옵션",
+      "입출력 맞바꾸기(Swap), 1단계 실행 취소, UTF-8 바이트 크기 비교"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --good: #059669;
+      --good-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 16px;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --ink: #f8fafc;
+        --muted: #94a3b8;
+        --line: #334155;
+        --accent: #60a5fa;
+        --accent-soft: rgba(96, 165, 250, 0.14);
+        --good: #34d399;
+        --good-soft: rgba(52, 211, 153, 0.14);
+        --warn: #fbbf24;
+        --warn-soft: rgba(251, 191, 36, 0.14);
+        --danger: #f87171;
+        --danger-soft: rgba(248, 113, 113, 0.14);
+        --shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 16px 14px calc(32px + env(safe-area-inset-bottom));
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 10px;
+      margin-right: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+    header { margin-bottom: 14px; }
+    h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 13px; margin: 0; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+    .tab {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .lbl {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 130px;
+      padding: 12px;
+      font-size: 13.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      line-height: 1.5;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      resize: vertical;
+      outline: none;
+    }
+    textarea:focus { border-color: var(--accent); }
+    .status {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+    .status.ok { display: block; background: var(--good-soft); color: var(--good); }
+    .status.err { display: block; background: var(--danger-soft); color: var(--danger); }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 12px 0;
+    }
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toggle input { width: 16px; height: 16px; accent-color: var(--accent); }
+    select {
+      padding: 6px 8px;
+      font-size: 13px;
+      font-family: inherit;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .guide h2 { font-size: 16px; margin: 0 0 8px; }
+    .guide h3 { font-size: 14px; margin: 12px 0 4px; }
+    .guide p { font-size: 13px; color: var(--muted); margin: 4px 0; }
+    details { border-top: 1px solid var(--line); padding: 10px 0; }
+    details:first-of-type { border-top: none; }
+    summary { font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    details p { font-size: 13px; color: var(--muted); margin: 6px 0 2px; }
+    .foot {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 18px;
+      line-height: 1.8;
+    }
+    .foot a { color: var(--accent); text-decoration: none; }
+    .foot a:hover { text-decoration: underline; }
+    .sep { margin: 0 6px; opacity: 0.5; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 0.94; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <a class="back-link" href="./">← 무료 웹 도구 모음</a>
+      <a class="back-link" href="json-formatter.html">🧩 JSON 정렬·검증</a>
+      <a class="back-link" href="../">🧮 2027 계산기</a>
+    </div>
+
+    <header>
+      <h1>URL · Base64 인코더/디코더</h1>
+      <p class="sub">한글·이모지 깨짐 없는 UTF-8 안전 변환 · 모든 처리는 기기 안에서만 이뤄지며 서버 전송 0%</p>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" type="button" data-mode="url">URL 인코딩 / 디코딩</button>
+      <button class="tab" type="button" data-mode="base64">Base64 인코딩 / 디코딩</button>
+    </div>
+
+    <div class="card">
+      <div class="lbl"><span>입력</span><span id="inBytes">0 B</span></div>
+      <textarea id="inputArea" placeholder="변환할 텍스트, URL, 또는 인코딩된 문자열을 붙여 넣으세요." spellcheck="false"></textarea>
+
+      <div class="controls" id="urlOpts">
+        <label class="toggle">
+          범위
+          <select id="urlScope">
+            <option value="component" selected>쿼리 값 (encodeURIComponent)</option>
+            <option value="uri">전체 주소 (encodeURI)</option>
+          </select>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="plusSpace" />
+          디코딩 시 <code>+</code>를 공백으로 변환
+        </label>
+      </div>
+
+      <div class="controls" id="b64Opts" style="display:none;">
+        <label class="toggle">
+          <input type="checkbox" id="urlSafe" />
+          URL-safe Base64 (<code>-</code> <code>_</code> 사용 · <code>=</code> 생략)
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" type="button" id="btnEncode">인코딩 →</button>
+        <button class="btn primary" type="button" id="btnDecode">← 디코딩</button>
+        <button class="btn" type="button" id="btnSwap">입·출력 맞바꾸기</button>
+        <button class="btn" type="button" id="btnUndo" disabled>실행 취소</button>
+        <button class="btn" type="button" id="btnSample">샘플 넣기</button>
+        <button class="btn" type="button" id="btnCopy">결과 복사</button>
+        <button class="btn" type="button" id="btnClear">비우기</button>
+      </div>
+
+      <div id="statusBox" class="status" role="status" aria-live="polite"></div>
+
+      <div class="lbl" style="margin-top:10px;"><span>결과</span><span id="outBytes">0 B</span></div>
+      <textarea id="outputArea" placeholder="변환 결과가 여기에 표시됩니다." readonly spellcheck="false"></textarea>
+    </div>
+
+    <div class="card">
+      <table aria-label="변환 통계">
+        <tbody>
+          <tr><td>모드</td><td class="num" id="statMode">URL (Component)</td></tr>
+          <tr><td>입력 크기 (UTF-8)</td><td class="num" id="statIn">0 B</td></tr>
+          <tr><td>출력 크기 (UTF-8)</td><td class="num" id="statOut">0 B</td></tr>
+          <tr><td>크기 변화</td><td class="num" id="statDiff">0 B</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="card guide">
+      <h2>개인정보 비전송 안내 &amp; 활용 팁</h2>
+      <p>이 도구는 브라우저 내장 <code>encodeURIComponent</code> / <code>TextEncoder</code> / <code>btoa</code>만 사용합니다. 입력하신 JWT·API 파라미터·문자열은 <strong>어떠한 서버에도 전송·저장되지 않습니다.</strong> 작업 후에는 &ldquo;비우기&rdquo; 버튼으로 화면에서 지우세요.</p>
+      <h3>한글이 있는 Base64가 깨지지 않는 이유</h3>
+      <p>기본 <code>btoa()</code>는 1바이트(Latin-1) 문자만 지원해서 한글이나 이모지를 바로 넣으면 오류가 납니다. 이 도구는 먼저 <strong>UTF-8 바이트 배열</strong>로 바꾼 뒤 Base64 인코딩하므로 한글·특수문자·이모지가 그대로 복원됩니다.</p>
+
+      <details>
+        <summary>encodeURIComponent와 encodeURI는 뭐가 다른가요?</summary>
+        <p><code>encodeURIComponent</code>는 <code>: / ? &amp; =</code> 같은 구분자까지 모두 인코딩하므로 쿼리 파라미터 값(예: 검색어)에 씁니다. <code>encodeURI</code>는 주소 구조 문자를 남겨 두므로 전체 URL을 다룰 때 씁니다.</p>
+      </details>
+      <details>
+        <summary>URL-safe Base64는 언제 쓰나요?</summary>
+        <p>JWT 토큰이나 파일명·URL 경로처럼 <code>+</code>, <code>/</code>, <code>=</code> 문자가 충돌할 수 있는 곳에서 각각 <code>-</code>, <code>_</code>로 바꾸고 끝의 <code>=</code> 패딩을 뺀 형태를 씁니다.</p>
+      </details>
+    </section>
+
+    <footer class="foot">
+      <a href="./">무료 웹 도구 모음</a><span class="sep">·</span>
+      <a href="json-formatter.html">JSON 정렬·검증·압축</a><span class="sep">·</span>
+      <a href="../">2027 급여·생활 계산기</a><span class="sep">·</span>
+      <a href="../unemployment.html">2027 실업급여 계산기</a><span class="sep">·</span>
+      <a href="../about.html">사이트 안내 · 공식 근거</a><span class="sep">·</span>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // <pure>
+    function utf8ByteLength(str) {
+      if (typeof TextEncoder !== 'undefined') {
+        return new TextEncoder().encode(str).length;
+      }
+      return unescape(encodeURIComponent(str)).length;
+    }
+
+    function encodeUrlValue(str, scope) {
+      return scope === 'uri' ? encodeURI(str) : encodeURIComponent(str);
+    }
+
+    function decodeUrlValue(str, scope, plusSpace) {
+      var target = plusSpace ? str.replace(/\+/g, ' ') : str;
+      return scope === 'uri' ? decodeURI(target) : decodeURIComponent(target);
+    }
+
+    function encodeBase64Utf8(str, urlSafe) {
+      var bytes = new TextEncoder().encode(str);
+      var bin = '';
+      for (var i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      var b64 = btoa(bin);
+      if (urlSafe) {
+        b64 = b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+      return b64;
+    }
+
+    function decodeBase64Utf8(str) {
+      var clean = String(str || '').replace(/\s+/g, '');
+      clean = clean.replace(/-/g, '+').replace(/_/g, '/');
+      var pad = clean.length % 4;
+      if (pad === 1) {
+        throw new Error('유효하지 않은 Base64 길이입니다.');
+      }
+      if (pad === 2) clean += '==';
+      else if (pad === 3) clean += '=';
+      var bin = atob(clean);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    }
+    // </pure>
+
+    var mode = 'url';
+    var prevState = null;
+
+    var inputArea = document.getElementById('inputArea');
+    var outputArea = document.getElementById('outputArea');
+    var statusBox = document.getElementById('statusBox');
+    var btnUndo = document.getElementById('btnUndo');
+    var toastEl = document.getElementById('toast');
+    var toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+    }
+
+    function setStatus(kind, msg) {
+      statusBox.className = 'status' + (kind ? ' ' + kind : '');
+      statusBox.textContent = msg || '';
+    }
+
+    function fmtBytes(n) {
+      if (n < 1024) return n.toLocaleString('ko-KR') + ' B';
+      return (n / 1024).toFixed(2) + ' KB';
+    }
+
+    function updateStats() {
+      var inB = utf8ByteLength(inputArea.value);
+      var outB = utf8ByteLength(outputArea.value);
+      var diff = outB - inB;
+      document.getElementById('inBytes').textContent = fmtBytes(inB);
+      document.getElementById('outBytes').textContent = fmtBytes(outB);
+      document.getElementById('statIn').textContent = fmtBytes(inB);
+      document.getElementById('statOut').textContent = fmtBytes(outB);
+      document.getElementById('statDiff').textContent =
+        (diff > 0 ? '+' : '') + fmtBytes(diff);
+      if (mode === 'url') {
+        var sc = document.getElementById('urlScope').value;
+        document.getElementById('statMode').textContent = sc === 'uri' ? 'URL (전체 URI)' : 'URL (Component)';
+      } else {
+        document.getElementById('statMode').textContent =
+          document.getElementById('urlSafe').checked ? 'Base64 (URL-safe · UTF-8)' : 'Base64 (표준 · UTF-8)';
+      }
+    }
+
+    function saveUndo() {
+      prevState = { input: inputArea.value, output: outputArea.value };
+      btnUndo.disabled = false;
+    }
+
+    document.querySelectorAll('.tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        mode = btn.getAttribute('data-mode');
+        document.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('active', t === btn); });
+        document.getElementById('urlOpts').style.display = mode === 'url' ? 'flex' : 'none';
+        document.getElementById('b64Opts').style.display = mode === 'base64' ? 'flex' : 'none';
+        setStatus('', '');
+        updateStats();
+      });
+    });
+
+    document.getElementById('btnEncode').addEventListener('click', function () {
+      var val = inputArea.value;
+      if (!val) { setStatus('err', '먼저 입력 칸에 텍스트를 넣어 주세요.'); return; }
+      saveUndo();
+      try {
+        outputArea.value = mode === 'url'
+          ? encodeUrlValue(val, document.getElementById('urlScope').value)
+          : encodeBase64Utf8(val, document.getElementById('urlSafe').checked);
+        setStatus('ok', '인코딩 완료');
+      } catch (e) {
+        setStatus('err', '인코딩 오류: ' + (e && e.message ? e.message : '입력값을 확인해 주세요.'));
+      }
+      updateStats();
+    });
+
+    document.getElementById('btnDecode').addEventListener('click', function () {
+      var val = inputArea.value;
+      if (!val) { setStatus('err', '먼저 입력 칸에 인코딩된 문자열을 넣어 주세요.'); return; }
+      saveUndo();
+      try {
+        outputArea.value = mode === 'url'
+          ? decodeUrlValue(val, document.getElementById('urlScope').value, document.getElementById('plusSpace').checked)
+          : decodeBase64Utf8(val);
+        setStatus('ok', '디코딩 완료');
+      } catch (e) {
+        setStatus('err', '디코딩 오류: 올바른 ' + (mode === 'url' ? 'URL 인코딩' : 'Base64(UTF-8)') + ' 문자열인지 확인해 주세요.');
+      }
+      updateStats();
+    });
+
+    document.getElementById('btnSwap').addEventListener('click', function () {
+      if (!outputArea.value && !inputArea.value) return;
+      saveUndo();
+      var tmp = inputArea.value;
+      inputArea.value = outputArea.value;
+      outputArea.value = tmp;
+      setStatus('', '');
+      updateStats();
+    });
+
+    btnUndo.addEventListener('click', function () {
+      if (!prevState) return;
+      inputArea.value = prevState.input;
+      outputArea.value = prevState.output;
+      prevState = null;
+      btnUndo.disabled = true;
+      setStatus('', '');
+      updateStats();
+    });
+
+    document.getElementById('btnSample').addEventListener('click', function () {
+      saveUndo();
+      inputArea.value = mode === 'url'
+        ? 'https://example.com/search?q=2027 실업급여 계산기&sort=최신순'
+        : '안녕하세요! 2027 급여·생활 계산기 🚀';
+      outputArea.value = '';
+      setStatus('', '');
+      updateStats();
+    });
+
+    document.getElementById('btnCopy').addEventListener('click', function () {
+      if (!outputArea.value) { showToast('복사할 결과가 없어요'); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(outputArea.value).then(function () {
+          showToast('결과를 복사했어요');
+        }).catch(function () {
+          outputArea.select();
+          document.execCommand('copy');
+          showToast('결과를 복사했어요');
+        });
+      } else {
+        outputArea.select();
+        document.execCommand('copy');
+        showToast('결과를 복사했어요');
+      }
+    });
+
+    document.getElementById('btnClear').addEventListener('click', function () {
+      saveUndo();
+      inputArea.value = '';
+      outputArea.value = '';
+      setStatus('', '');
+      updateStats();
+    });
+
+    inputArea.addEventListener('input', updateStats);
+    document.getElementById('urlScope').addEventListener('change', updateStats);
+    document.getElementById('urlSafe').addEventListener('change', updateStats);
+    updateStats();
+  </script>
+</body>
+</html>
