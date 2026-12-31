@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>랜덤 추첨 · 제비뽑기 · 팀 나누기 — 무료 웹 도구 | 2027 급여·생활 계산기</title>
+  <meta name="description" content="서버 전송 없이 브라우저 내장 crypto.getRandomValues()로만 공정하게 추첨하는 무료 랜덤 추첨·제비뽑기·팀 나누기 도구입니다. 편향 없는 Fisher-Yates 셔플, 중복 제거, 이어 뽑기, 팀 균등 배정 및 결과 복사를 지원합니다." />
+  <link rel="canonical" href="https://hhp4rjphn4-cmyk.github.io/Good/tools/random-picker.html" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="2027 급여·생활 계산기" />
+  <meta property="og:title" content="랜덤 추첨 · 제비뽑기 · 팀 나누기 — 무료 웹 도구" />
+  <meta property="og:description" content="암호학적 난수(crypto)와 편향 없는 셔플로 공정한 당첨자 추첨과 팀 나누기. 입력 명단은 서버로 전송되지 않습니다." />
+  <meta property="og:url" content="https://hhp4rjphn4-cmyk.github.io/Good/tools/random-picker.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="랜덤 추첨 · 제비뽑기 · 팀 나누기" />
+  <meta name="twitter:description" content="crypto 기반 공정한 랜덤 추첨기 및 팀 나누기 도구. 서버 전송 없음." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "랜덤 추첨 · 제비뽑기 · 팀 나누기",
+    "url": "https://hhp4rjphn4-cmyk.github.io/Good/tools/random-picker.html",
+    "description": "브라우저의 crypto.getRandomValues() 암호학적 난수와 기각 샘플링 기반 Fisher-Yates 셔플로 공정한 제비뽑기·당첨자 추첨과 균등 팀 나누기를 수행하는 무료 웹 도구입니다.",
+    "inLanguage": "ko-KR",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "웹 브라우저 (모바일·데스크톱)",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "2027 급여·생활 계산기",
+      "url": "https://hhp4rjphn4-cmyk.github.io/Good/"
+    },
+    "featureList": [
+      "crypto.getRandomValues() + 기각 샘플링으로 모듈로 편향 없는 난수 생성",
+      "비복원(중복 없이) · 복원(중복 허용) 다중 추첨 및 남은 후보 이어 뽑기",
+      "팀 수 지정 또는 팀당 인원 지정 균등 팀 나누기",
+      "중복 항목 자동 제거, 추첨 이력 확인, 결과 원클릭 복사"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --good: #059669;
+      --good-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --radius: 16px;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --ink: #f8fafc;
+        --muted: #94a3b8;
+        --line: #334155;
+        --accent: #60a5fa;
+        --accent-soft: rgba(96, 165, 250, 0.14);
+        --good: #34d399;
+        --good-soft: rgba(52, 211, 153, 0.14);
+        --warn: #fbbf24;
+        --warn-soft: rgba(251, 191, 36, 0.14);
+        --shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 16px 14px calc(36px + env(safe-area-inset-bottom));
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    header { margin-bottom: 14px; }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin: 0;
+    }
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--good-soft);
+      color: var(--good);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 5px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      min-height: 44px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      font-size: 15.5px;
+      margin: 0 0 10px;
+    }
+    label.lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 132px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14.5px;
+      line-height: 1.55;
+      padding: 11px 12px;
+      outline: none;
+    }
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 34px;
+    }
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .check input { width: 17px; height: 17px; accent-color: var(--accent); }
+    .opt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 520px) {
+      .opt-grid { grid-template-columns: 1fr; }
+    }
+    .ctrl {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 0 12px;
+      outline: none;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      flex: 1;
+      min-width: 150px;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .result-box {
+      margin-top: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      min-height: 76px;
+    }
+    .winner-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .winner-pill {
+      background: var(--card);
+      border: 2px solid var(--accent);
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: var(--shadow);
+    }
+    .winner-rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .team-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .team-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .team-card ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+    .hist-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+    }
+    .hist-list li {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 11px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hist-time { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .hidden { display: none; }
+    .notice {
+      background: var(--warn-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .notice strong { color: var(--warn); }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: #111827;
+      color: #f9fafb;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 0.96; }
+    .foot {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .foot a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .foot a:hover { color: var(--accent); text-decoration: underline; }
+    .foot .sep { margin: 0 6px; opacity: 0.5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back-link" href="./">← 무료 웹 도구 모음으로</a>
+    <header>
+      <h1>🎲 랜덤 추첨 · 제비뽑기 · 팀 나누기</h1>
+      <p class="sub">브라우저 암호학적 난수(<code>crypto.getRandomValues()</code>)와 기각 샘플링으로 편향 없이 공정하게 뽑습니다.</p>
+      <div class="privacy-pill">🔒 입력한 이름·명단은 어떤 서버로도 전송되지 않아요</div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" type="button" data-tab="draw" role="tab" aria-selected="true">🎯 제비뽑기 · 당첨 추첨</button>
+      <button class="tab-btn" type="button" data-tab="team" role="tab" aria-selected="false">👥 공정 팀 나누기</button>
+    </div>
+
+    <section class="card">
+      <label class="lbl" for="itemsInput">항목 / 참여자 목록 (줄바꿈 또는 쉼표로 구분)</label>
+      <textarea id="itemsInput" placeholder="예:&#10;김민수&#10;이지은&#10;박서준&#10;최유리">김민수
+이지은
+박서준
+최유리
+정하늘
+한도윤
+송지아
+윤재호</textarea>
+      <div class="chips" aria-label="예시 목록 불러오기">
+        <button class="chip" type="button" data-preset="lunch">점심 메뉴 6개</button>
+        <button class="chip" type="button" data-preset="order">발표 순서 5명</button>
+        <button class="chip" type="button" data-preset="team8">참여자 8명</button>
+        <button class="chip" type="button" id="clearInputBtn">비우기</button>
+      </div>
+      <div class="meta-row">
+        <label class="check"><input type="checkbox" id="dedupeChk" /> 중복 항목 자동 제거</label>
+        <span id="itemCountLabel">총 8개 항목</span>
+      </div>
+    </section>
+
+    <section class="card" id="panelDraw">
+      <h2>추첨 설정</h2>
+      <div class="opt-grid">
+        <div>
+          <label class="lbl" for="drawCount">뽑을 개수</label>
+          <input class="ctrl" id="drawCount" type="number" min="1" max="500" value="1" />
+        </div>
+        <div>
+          <label class="lbl" for="drawMode">추첨 방식</label>
+          <select class="ctrl" id="drawMode">
+            <option value="unique">비복원 (중복 없이 뽑기)</option>
+            <option value="repeat">복원 (뽑힌 항목 다시 넣기)</option>
+          </select>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" type="button" id="drawBtn">🎲 공정하게 뽑기</button>
+        <button class="btn" type="button" id="removePickedBtn" disabled>당첨자 제외하고 이어 뽑기</button>
+        <button class="btn" type="button" id="copyDrawBtn" disabled>결과 복사</button>
+      </div>
+      <div class="result-box" id="drawResultBox">
+        <div class="lbl" style="margin:0;">추첨 결과</div>
+        <div class="winner-grid" id="winnerGrid">
+          <span style="color:var(--muted);font-size:13.5px;">위 <strong>공정하게 뽑기</strong> 버튼을 누르면 결과가 나타납니다.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card hidden" id="panelTeam">
+      <h2>팀 나누기 설정</h2>
+      <div class="opt-grid">
+        <div>
+          <label class="lbl" for="teamMode">분할 기준</label>
+          <select class="ctrl" id="teamMode">
+            <option value="byCount">팀 개수로 나누기</option>
+            <option value="bySize">팀당 인원으로 나누기</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="teamNum" id="teamNumLabel">팀 개수</label>
+          <input class="ctrl" id="teamNum" type="number" min="2" max="100" value="2" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" type="button" id="teamBtn">👥 랜덤 팀 배정</button>
+        <button class="btn" type="button" id="copyTeamBtn" disabled>팀 결과 복사</button>
+      </div>
+      <div class="result-box" id="teamResultBox">
+        <div class="lbl" style="margin:0;">팀 배정 결과</div>
+        <div class="team-grid" id="teamGrid">
+          <span style="color:var(--muted);font-size:13.5px;">위 <strong>랜덤 팀 배정</strong> 버튼을 누르면 균등하게 배정됩니다.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="margin:0;">이번 세션 추첨 기록</h2>
+        <button class="chip" type="button" id="clearHistBtn">기록 지우기</button>
+      </div>
+      <ul class="hist-list" id="histList">
+        <li style="color:var(--muted);">아직 추첨 기록이 없습니다.</li>
+      </ul>
+    </section>
+
+    <div class="notice">
+      <strong>공정성 원리 안내</strong><br />
+      일반 <code>Math.random()</code> 대신 Web Crypto API(<code>crypto.getRandomValues</code>)를 사용하며, 범위 밖 난수를 버리는 <strong>기각 샘플링(rejection sampling)</strong>을 적용해 특정 번호가 미세하게 더 자주 뽑히는 모듈로 편향을 제거했습니다. 모든 기록은 현재 탭을 닫으면 사라집니다.
+    </div>
+
+    <footer class="foot">
+      <a href="./">무료 웹 도구 모음</a><span class="sep">·</span>
+      <a href="json-formatter.html">JSON 정렬·검증·압축</a><span class="sep">·</span>
+      <a href="url-base64.html">URL·Base64 변환</a><span class="sep">·</span>
+      <a href="word-frequency.html">단어 빈도·키워드 카운터</a><span class="sep">·</span>
+      <a href="color-picker.html">색상 코드·WCAG 대비</a><span class="sep">·</span>
+      <a href="../">2027 급여·생활 계산기</a><span class="sep">·</span>
+      <a href="../area.html">평수·㎡ 변환기</a><span class="sep">·</span>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const itemsInput = document.getElementById('itemsInput');
+      const dedupeChk = document.getElementById('dedupeChk');
+      const itemCountLabel = document.getElementById('itemCountLabel');
+      const drawCount = document.getElementById('drawCount');
+      const drawMode = document.getElementById('drawMode');
+      const drawBtn = document.getElementById('drawBtn');
+      const removePickedBtn = document.getElementById('removePickedBtn');
+      const copyDrawBtn = document.getElementById('copyDrawBtn');
+      const winnerGrid = document.getElementById('winnerGrid');
+
+      const teamMode = document.getElementById('teamMode');
+      const teamNum = document.getElementById('teamNum');
+      const teamNumLabel = document.getElementById('teamNumLabel');
+      const teamBtn = document.getElementById('teamBtn');
+      const copyTeamBtn = document.getElementById('copyTeamBtn');
+      const teamGrid = document.getElementById('teamGrid');
+      const histList = document.getElementById('histList');
+      const toastEl = document.getElementById('toast');
+
+      let lastWinners = [];
+      let lastTeams = [];
+      let history = [];
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+      }
+
+      // Unbiased uniform integer in [0, maxExclusive) using crypto + rejection sampling
+      function cryptoRandomInt(maxExclusive) {
+        if (!Number.isInteger(maxExclusive) || maxExclusive <= 0) {
+          throw new Error('maxExclusive must be a positive integer');
+        }
+        if (maxExclusive === 1) return 0;
+        const buf = new Uint32Array(1);
+        const range = 0x100000000;
+        const limit = range - (range % maxExclusive);
+        while (true) {
+          crypto.getRandomValues(buf);
+          const v = buf[0];
+          if (v < limit) return v % maxExclusive;
+        }
+      }
+
+      function shuffle(arr) {
+        const out = arr.slice();
+        for (let i = out.length - 1; i > 0; i--) {
+          const j = cryptoRandomInt(i + 1);
+          const tmp = out[i];
+          out[i] = out[j];
+          out[j] = tmp;
+        }
+        return out;
+      }
+
+      function parseItems() {
+        const raw = itemsInput.value
+          .split(/[\n,]+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        if (!dedupeChk.checked) return raw;
+        const seen = new Set();
+        const out = [];
+        for (const item of raw) {
+          if (!seen.has(item)) {
+            seen.add(item);
+            out.push(item);
+          }
+        }
+        return out;
+      }
+
+      function refreshCount() {
+        const list = parseItems();
+        const rawLen = itemsInput.value.split(/[\n,]+/).map((s) => s.trim()).filter(Boolean).length;
+        itemCountLabel.textContent = dedupeChk.checked && rawLen !== list.length
+          ? `총 ${list.length}개 (중복 ${rawLen - list.length}개 제외)`
+          : `총 ${list.length}개 항목`;
+      }
+
+      function addHistory(summary) {
+        const d = new Date();
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        const ss = String(d.getSeconds()).padStart(2, '0');
+        history.unshift({ time: `${hh}:${mm}:${ss}`, summary });
+        history = history.slice(0, 12);
+        renderHistory();
+      }
+
+      function renderHistory() {
+        histList.innerHTML = '';
+        if (history.length === 0) {
+          const li = document.createElement('li');
+          li.style.color = 'var(--muted)';
+          li.textContent = '아직 추첨 기록이 없습니다.';
+          histList.appendChild(li);
+          return;
+        }
+        history.forEach((h) => {
+          const li = document.createElement('li');
+          const txt = document.createElement('span');
+          txt.textContent = h.summary;
+          const t = document.createElement('span');
+          t.className = 'hist-time';
+          t.textContent = h.time;
+          li.appendChild(txt);
+          li.appendChild(t);
+          histList.appendChild(li);
+        });
+      }
+
+      function renderWinners(winners) {
+        winnerGrid.innerHTML = '';
+        winners.forEach((name, idx) => {
+          const pill = document.createElement('div');
+          pill.className = 'winner-pill';
+          const badge = document.createElement('span');
+          badge.className = 'winner-rank';
+          badge.textContent = String(idx + 1);
+          const label = document.createElement('span');
+          label.textContent = name;
+          pill.appendChild(badge);
+          pill.appendChild(label);
+          winnerGrid.appendChild(pill);
+        });
+      }
+
+      function runDraw() {
+        const list = parseItems();
+        if (list.length === 0) {
+          showToast('먼저 항목을 입력해 주세요');
+          return;
+        }
+        const kRaw = parseInt(drawCount.value, 10);
+        const mode = drawMode.value;
+        const k = Number.isFinite(kRaw) && kRaw > 0 ? kRaw : 1;
+        const actualK = mode === 'unique' ? Math.min(k, list.length) : Math.min(k, 500);
+        drawCount.value = String(actualK);
+
+        let winners = [];
+        if (mode === 'unique') {
+          winners = shuffle(list).slice(0, actualK);
+        } else {
+          for (let i = 0; i < actualK; i++) {
+            winners.push(list[cryptoRandomInt(list.length)]);
+          }
+        }
+        lastWinners = winners;
+        renderWinners(winners);
+        removePickedBtn.disabled = winners.length === 0 || mode === 'repeat';
+        copyDrawBtn.disabled = winners.length === 0;
+        addHistory(`[추첨 ${actualK}개] ${winners.join(', ')}`);
+      }
+
+      drawBtn.addEventListener('click', runDraw);
+
+      removePickedBtn.addEventListener('click', () => {
+        if (lastWinners.length === 0) return;
+        const current = parseItems();
+        const toRemove = new Map();
+        lastWinners.forEach((w) => toRemove.set(w, (toRemove.get(w) || 0) + 1));
+        const remaining = [];
+        for (const item of current) {
+          const cnt = toRemove.get(item) || 0;
+          if (cnt > 0) {
+            toRemove.set(item, cnt - 1);
+          } else {
+            remaining.push(item);
+          }
+        }
+        itemsInput.value = remaining.join('\n');
+        refreshCount();
+        removePickedBtn.disabled = true;
+        showToast(`당첨자 제외 · ${remaining.length}개 남음`);
+      });
+
+      copyDrawBtn.addEventListener('click', async () => {
+        if (lastWinners.length === 0) return;
+        const text = lastWinners.map((w, i) => `${i + 1}. ${w}`).join('\n');
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('추첨 결과를 복사했어요');
+        } catch (_) {
+          showToast('복사 권한이 없어 직접 선택해 주세요');
+        }
+      });
+
+      function renderTeams(teams) {
+        teamGrid.innerHTML = '';
+        teams.forEach((members, idx) => {
+          const card = document.createElement('div');
+          card.className = 'team-card';
+          const head = document.createElement('div');
+          head.className = 'team-head';
+          const name = document.createElement('span');
+          name.textContent = `${idx + 1}팀`;
+          const cnt = document.createElement('span');
+          cnt.textContent = `${members.length}명`;
+          head.appendChild(name);
+          head.appendChild(cnt);
+          const ul = document.createElement('ul');
+          members.forEach((m) => {
+            const li = document.createElement('li');
+            li.textContent = m;
+            ul.appendChild(li);
+          });
+          card.appendChild(head);
+          card.appendChild(ul);
+          teamGrid.appendChild(card);
+        });
+      }
+
+      function runTeams() {
+        const list = parseItems();
+        if (list.length < 2) {
+          showToast('최소 2명 이상 입력해 주세요');
+          return;
+        }
+        const nRaw = parseInt(teamNum.value, 10);
+        const n = Number.isFinite(nRaw) && nRaw >= 1 ? nRaw : 2;
+        const mode = teamMode.value;
+        const numTeams = mode === 'byCount'
+          ? Math.min(list.length, Math.max(2, n))
+          : Math.max(2, Math.ceil(list.length / Math.max(1, n)));
+        const shuffled = shuffle(list);
+        const teams = Array.from({ length: numTeams }, () => []);
+        shuffled.forEach((member, idx) => {
+          teams[idx % numTeams].push(member);
+        });
+        lastTeams = teams;
+        renderTeams(teams);
+        copyTeamBtn.disabled = false;
+        addHistory(`[팀 나누기 ${numTeams}팀] 총 ${list.length}명 배정`);
+      }
+
+      teamBtn.addEventListener('click', runTeams);
+      teamMode.addEventListener('change', () => {
+        teamNumLabel.textContent = teamMode.value === 'byCount' ? '팀 개수' : '팀당 인원 (명)';
+        teamNum.min = teamMode.value === 'byCount' ? '2' : '1';
+      });
+
+      copyTeamBtn.addEventListener('click', async () => {
+        if (lastTeams.length === 0) return;
+        const text = lastTeams
+          .map((m, i) => `[${i + 1}팀 (${m.length}명)] ${m.join(', ')}`)
+          .join('\n');
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('팀 배정 결과를 복사했어요');
+        } catch (_) {
+          showToast('복사 권한이 없어 직접 선택해 주세요');
+        }
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            const act = b.dataset.tab === target;
+            b.classList.toggle('active', act);
+            b.setAttribute('aria-selected', act ? 'true' : 'false');
+          });
+          document.getElementById('panelDraw').classList.toggle('hidden', target !== 'draw');
+          document.getElementById('panelTeam').classList.toggle('hidden', target !== 'team');
+        });
+      });
+
+      const presets = {
+        lunch: ['김치찌개', '돈가스', '쌀국수', '제육볶음', '초밥', '비빔밥'],
+        order: ['민수', '지은', '서준', '유리', '하늘'],
+        team8: ['김민수', '이지은', '박서준', '최유리', '정하늘', '한도윤', '송지아', '윤재호'],
+      };
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          itemsInput.value = presets[btn.dataset.preset].join('\n');
+          refreshCount();
+          showToast('예시 목록을 불러왔어요');
+        });
+      });
+      document.getElementById('clearInputBtn').addEventListener('click', () => {
+        itemsInput.value = '';
+        refreshCount();
+      });
+      document.getElementById('clearHistBtn').addEventListener('click', () => {
+        history = [];
+        renderHistory();
+      });
+
+      itemsInput.addEventListener('input', refreshCount);
+      dedupeChk.addEventListener('change', refreshCount);
+      refreshCount();
+    })();
+  </script>
+</body>
+</html>
