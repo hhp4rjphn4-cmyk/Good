@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Markdown 미리보기 · HTML 변환기 — 무료 웹 도구 | 2027 급여·생활 계산기</title>
+  <meta name="description" content="외부 라이브러리나 서버 전송 없이 브라우저 안에서 바로 동작하는 무료 Markdown 미리보기 및 HTML 변환기입니다. 제목·목록·체크리스트·표·코드 블록·인용문·링크를 실시간으로 렌더링하고 HTML/MD 파일로 저장하세요." />
+  <link rel="canonical" href="https://hhp4rjphn4-cmyk.github.io/Good/tools/markdown-preview.html" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="2027 급여·생활 계산기" />
+  <meta property="og:title" content="Markdown 미리보기 · HTML 변환기 — 무료 웹 도구" />
+  <meta property="og:description" content="서버 전송 없는 안전한 Markdown 실시간 미리보기 및 HTML 변환기. 표·체크리스트·코드 블록 지원." />
+  <meta property="og:url" content="https://hhp4rjphn4-cmyk.github.io/Good/tools/markdown-preview.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Markdown 미리보기 · HTML 변환기" />
+  <meta name="twitter:description" content="외부 라이브러리·서버 전송 없는 Markdown 미리보기 및 HTML 변환 도구." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Markdown 미리보기 · HTML 변환기",
+    "url": "https://hhp4rjphn4-cmyk.github.io/Good/tools/markdown-preview.html",
+    "description": "외부 라이브러리나 서버 전송 없이 브라우저 안에서 Markdown 문서를 안전하게 HTML로 변환하고 실시간 미리보기·코드 복사·파일 다운로드를 제공하는 무료 웹 도구입니다.",
+    "inLanguage": "ko-KR",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "웹 브라우저 (모바일·데스크톱)",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "2027 급여·생활 계산기",
+      "url": "https://hhp4rjphn4-cmyk.github.io/Good/"
+    },
+    "featureList": [
+      "HTML 이스케이프 및 URL 프로토콜 허용 목록 기반의 안전한 변환",
+      "제목(H1~H6), 굵게/기울임/취소선, 인라인·펜스 코드 블록, 인용문",
+      "순서·비순서 목록, 체크리스트(- [x]), 파이프 표(정렬 지원), 구분선",
+      "실시간 미리보기 · HTML 소스 보기 · 원클릭 복사 및 .html/.md 저장"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --good: #059669;
+      --good-soft: #ecfdf5;
+      --code-bg: #f1f5f9;
+      --radius: 16px;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --ink: #f8fafc;
+        --muted: #94a3b8;
+        --line: #334155;
+        --accent: #60a5fa;
+        --accent-soft: rgba(96, 165, 250, 0.14);
+        --good: #34d399;
+        --good-soft: rgba(52, 211, 153, 0.14);
+        --code-bg: #0f172a;
+        --shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 16px 14px calc(36px + env(safe-area-inset-bottom));
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    header { margin-bottom: 14px; }
+    h1 { font-size: 22px; margin: 0 0 6px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 13.5px; margin: 0; }
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--good);
+      background: var(--good-soft);
+      border: 1px solid color-mix(in srgb, var(--good) 28%, transparent);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    button.btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    button.btn:hover { border-color: var(--accent); color: var(--accent); }
+    button.btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    button.btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .stats strong { color: var(--ink); }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .split.single { grid-template-columns: 1fr; }
+    @media (max-width: 720px) {
+      .split { grid-template-columns: 1fr; }
+    }
+    .pane {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .pane-head {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    textarea {
+      width: 100%;
+      min-height: 380px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      outline: none;
+    }
+    textarea:focus { border-color: var(--accent); }
+    .preview-box {
+      min-height: 380px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      overflow-wrap: anywhere;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+    .preview-box h1 { font-size: 22px; margin: 12px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+    .preview-box h2 { font-size: 18px; margin: 14px 0 6px; }
+    .preview-box h3 { font-size: 15.5px; margin: 12px 0 6px; }
+    .preview-box h4, .preview-box h5, .preview-box h6 { font-size: 14.5px; margin: 10px 0 4px; }
+    .preview-box > :first-child { margin-top: 0; }
+    .preview-box p { margin: 8px 0; }
+    .preview-box blockquote {
+      margin: 10px 0;
+      padding: 8px 12px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink);
+      border-radius: 0 8px 8px 0;
+    }
+    .preview-box pre {
+      margin: 10px 0;
+      padding: 12px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 12.8px;
+      line-height: 1.5;
+    }
+    .preview-box code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+    .preview-box pre code { background: transparent; padding: 0; }
+    .preview-box ul, .preview-box ol { margin: 8px 0; padding-left: 22px; }
+    .preview-box li { margin: 3px 0; }
+    .preview-box li.task { list-style: none; margin-left: -18px; }
+    .preview-box hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+    .preview-box a { color: var(--accent); }
+    .preview-box .md-table-wrap { overflow-x: auto; margin: 10px 0; }
+    .preview-box table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 13.5px;
+    }
+    .preview-box th, .preview-box td {
+      border: 1px solid var(--line);
+      padding: 7px 10px;
+    }
+    .preview-box th { background: var(--card); font-weight: 700; }
+    .preview-box .md-img-pill {
+      display: inline-block;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .hidden { display: none !important; }
+    .foot {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 18px;
+      line-height: 1.9;
+    }
+    .foot a { color: var(--muted); text-decoration: none; }
+    .foot a:hover { color: var(--accent); text-decoration: underline; }
+    .sep { margin: 0 6px; opacity: 0.45; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: #111827;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back-link" href="./">← 무료 웹 도구 모음</a>
+    <header>
+      <h1>📝 Markdown 미리보기 · HTML 변환기</h1>
+      <p class="sub">외부 라이브러리 없이 브라우저 안에서 즉시 변환합니다. 제목·체크리스트·표·코드 블록·인용문을 지원합니다.</p>
+      <div class="privacy-pill">🔒 입력 문서는 서버로 전송되지 않으며 브라우저 안에서만 처리됩니다.</div>
+    </header>
+
+    <section class="card" aria-label="Markdown 편집 및 미리보기">
+      <div class="toolbar">
+        <div class="btn-group" role="group" aria-label="보기 모드">
+          <button class="btn active" type="button" data-view="preview">미리보기</button>
+          <button class="btn" type="button" data-view="html">HTML 소스</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn" type="button" id="sampleBtn">샘플</button>
+          <button class="btn" type="button" id="clearBtn">지우기</button>
+          <button class="btn primary" type="button" id="copyHtmlBtn">HTML 복사</button>
+          <button class="btn" type="button" id="dlHtmlBtn">.html 저장</button>
+          <button class="btn" type="button" id="dlMdBtn">.md 저장</button>
+        </div>
+      </div>
+
+      <div class="stats" id="statsBar">
+        <span>글자 <strong id="stChars">0</strong></span>
+        <span>단어 <strong id="stWords">0</strong></span>
+        <span>줄 <strong id="stLines">0</strong></span>
+        <span>제목 <strong id="stHeadings">0</strong></span>
+      </div>
+
+      <div class="split">
+        <div class="pane">
+          <div class="pane-head"><span>Markdown 입력</span></div>
+          <textarea id="mdInput" spellcheck="false" placeholder="# 제목을 입력해 보세요"></textarea>
+        </div>
+        <div class="pane">
+          <div class="pane-head"><span id="outLabel">실시간 미리보기</span></div>
+          <div id="previewBox" class="preview-box"></div>
+          <textarea id="htmlOut" class="hidden" readonly spellcheck="false"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="지원 문법 안내" style="font-size:13.2px;color:var(--muted);">
+      <strong style="color:var(--ink);">지원 문법:</strong>
+      <code># ~ ######</code> 제목 · <code>**굵게**</code> · <code>*기울임*</code> · <code>~~취소선~~</code> · <code>`인라인 코드`</code> · <code>```코드블록```</code> · <code>> 인용문</code> · <code>- / 1.</code> 목록 · <code>- [x]</code> 체크리스트 · <code>| 표 |</code>(정렬 포함) · <code>[링크](https://...)</code> · <code>---</code> 구분선.
+      <br />
+      <strong style="color:var(--ink);">보안 처리:</strong> 모든 원본 HTML 태그는 자동 이스케이프되며, 링크는 <code>https://</code> · <code>http://</code> · <code>mailto:</code> · 상대경로만 허용해 악성 스크립트(<code>javascript:</code> 등)를 차단합니다.
+    </section>
+
+    <footer class="foot">
+      <a href="../">2027 급여·생활 계산기</a><span class="sep">·</span>
+      <a href="./">무료 웹 도구</a><span class="sep">·</span>
+      <a href="json-formatter.html">JSON 도구</a><span class="sep">·</span>
+      <a href="url-base64.html">URL·Base64</a><span class="sep">·</span>
+      <a href="random-picker.html">랜덤 추첨</a><span class="sep">·</span>
+      <a href="../about.html">사이트 안내</a><span class="sep">·</span>
+      <a href="../privacy.html">개인정보처리방침</a>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const mdInput = document.getElementById('mdInput');
+      const previewBox = document.getElementById('previewBox');
+      const htmlOut = document.getElementById('htmlOut');
+      const outLabel = document.getElementById('outLabel');
+      const stChars = document.getElementById('stChars');
+      const stWords = document.getElementById('stWords');
+      const stLines = document.getElementById('stLines');
+      const stHeadings = document.getElementById('stHeadings');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      let viewMode = 'preview';
+      let lastHtml = '';
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+      }
+
+      function escapeHtml(s) {
+        return s
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function isSafeUrl(raw) {
+        const u = raw.trim();
+        if (!u) return false;
+        if (/^(https?:|mailto:)/i.test(u)) return true;
+        if (u.startsWith('#') || u.startsWith('/') || u.startsWith('./') || u.startsWith('../')) return true;
+        return false;
+      }
+
+      function parseInline(text) {
+        const placeholders = [];
+        function stash(html) {
+          const id = `\x00PH${placeholders.length}\x00`;
+          placeholders.push(html);
+          return id;
+        }
+
+        // Inline code first so syntax inside backticks is untouched
+        let s = text.replace(/`([^`\n]+)`/g, (_, code) => stash(`<code>${escapeHtml(code)}</code>`));
+        // Escape everything else before injecting formatting tags
+        s = escapeHtml(s);
+
+        // Images (render compact safe pill so no unexpected external requests happen)
+        s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, url) => {
+          const safe = alt || url;
+          return stash(`<span class="md-img-pill">이미지: ${safe}</span>`);
+        });
+
+        // Links
+        s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, url) => {
+          const unesc = url.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+          if (!isSafeUrl(unesc)) return label;
+          return stash(`<a href="${escapeHtml(unesc)}" target="_blank" rel="noopener noreferrer">${label}</a>`);
+        });
+
+        // Bold + Italic, Bold, Italic, Strikethrough
+        s = s.replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>');
+        s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        s = s.replace(/__([^_]+)__/g, '<strong>$1</strong>');
+        s = s.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+        s = s.replace(/(^|\s)_([^_\n]+)_(?=\s|$|[.,!?;:])/g, '$1<em>$2</em>');
+        s = s.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+
+        return s.replace(/\x00PH(\d+)\x00/g, (_, idx) => placeholders[Number(idx)]);
+      }
+
+      function splitTableRow(line) {
+        let row = line.trim();
+        if (row.startsWith('|')) row = row.slice(1);
+        if (row.endsWith('|')) row = row.slice(0, -1);
+        return row.split('|').map((c) => c.trim());
+      }
+
+      function isAlignRow(line) {
+        const cells = splitTableRow(line);
+        return cells.length > 0 && cells.every((c) => /^:?-{3,}:?$/.test(c));
+      }
+
+      function getAlign(cell) {
+        if (cell.startsWith(':') && cell.endsWith(':')) return 'center';
+        if (cell.endsWith(':')) return 'right';
+        return 'left';
+      }
+
+      function mdToHtml(src) {
+        const lines = src.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+        const out = [];
+        let i = 0;
+        let headingCount = 0;
+
+        while (i < lines.length) {
+          const line = lines[i];
+
+          // Blank line
+          if (!line.trim()) {
+            i++;
+            continue;
+          }
+
+          // Fenced code block
+          const fence = line.match(/^```([\w-]*)\s*$/);
+          if (fence) {
+            const lang = fence[1] ? ` data-lang="${escapeHtml(fence[1])}"` : '';
+            const buf = [];
+            i++;
+            while (i < lines.length && !/^```\s*$/.test(lines[i])) {
+              buf.push(escapeHtml(lines[i]));
+              i++;
+            }
+            if (i < lines.length) i++;
+            out.push(`<pre><code${lang}>${buf.join('\n')}</code></pre>`);
+            continue;
+          }
+
+          // Horizontal rule
+          if (/^(\*{3,}|-{3,}|_{3,})\s*$/.test(line.trim())) {
+            out.push('<hr />');
+            i++;
+            continue;
+          }
+
+          // Heading
+          const hm = line.match(/^(#{1,6})\s+(.+?)\s*#*$/);
+          if (hm) {
+            const lvl = hm[1].length;
+            headingCount++;
+            out.push(`<h${lvl}>${parseInline(hm[2])}</h${lvl}>`);
+            i++;
+            continue;
+          }
+
+          // Table
+          if (line.includes('|') && i + 1 < lines.length && isAlignRow(lines[i + 1])) {
+            const headers = splitTableRow(line);
+            const aligns = splitTableRow(lines[i + 1]).map(getAlign);
+            i += 2;
+            const bodyRows = [];
+            while (i < lines.length && lines[i].trim() && lines[i].includes('|')) {
+              bodyRows.push(splitTableRow(lines[i]));
+              i++;
+            }
+            const thead = '<thead><tr>' + headers.map((h, idx) => `<th style="text-align:${aligns[idx] || 'left'}">${parseInline(h)}</th>`).join('') + '</tr></thead>';
+            const tbody = '<tbody>' + bodyRows.map((r) => '<tr>' + headers.map((_, idx) => `<td style="text-align:${aligns[idx] || 'left'}">${parseInline(r[idx] || '')}</td>`).join('') + '</tr>').join('') + '</tbody>';
+            out.push(`<div class="md-table-wrap"><table>${thead}${tbody}</table></div>`);
+            continue;
+          }
+
+          // Blockquote
+          if (/^>\s?/.test(line)) {
+            const q = [];
+            while (i < lines.length && /^>\s?/.test(lines[i])) {
+              q.push(lines[i].replace(/^>\s?/, ''));
+              i++;
+            }
+            out.push(`<blockquote>${mdToHtml(q.join('\n')).html}</blockquote>`);
+            continue;
+          }
+
+          // Unordered / task list
+          if (/^[-*+]\s+/.test(line)) {
+            const items = [];
+            while (i < lines.length && /^[-*+]\s+/.test(lines[i])) {
+              const raw = lines[i].replace(/^[-*+]\s+/, '');
+              const tm = raw.match(/^\[([ xX])\]\s+(.*)$/);
+              if (tm) {
+                const checked = tm[1].toLowerCase() === 'x' ? ' checked' : '';
+                items.push(`<li class="task"><input type="checkbox" disabled${checked} /> ${parseInline(tm[2])}</li>`);
+              } else {
+                items.push(`<li>${parseInline(raw)}</li>`);
+              }
+              i++;
+            }
+            out.push(`<ul>\n${items.join('\n')}\n</ul>`);
+            continue;
+          }
+
+          // Ordered list
+          if (/^\d+\.\s+/.test(line)) {
+            const items = [];
+            while (i < lines.length && /^\d+\.\s+/.test(lines[i])) {
+              items.push(`<li>${parseInline(lines[i].replace(/^\d+\.\s+/, ''))}</li>`);
+              i++;
+            }
+            out.push(`<ol>\n${items.join('\n')}\n</ol>`);
+            continue;
+          }
+
+          // Paragraph
+          const p = [];
+          while (
+            i < lines.length &&
+            lines[i].trim() &&
+            !/^```/.test(lines[i]) &&
+            !/^(#{1,6})\s+/.test(lines[i]) &&
+            !/^>\s?/.test(lines[i]) &&
+            !/^[-*+]\s+/.test(lines[i]) &&
+            !/^\d+\.\s+/.test(lines[i]) &&
+            !/^(\*{3,}|-{3,}|_{3,})\s*$/.test(lines[i].trim())
+          ) {
+            p.push(parseInline(lines[i]));
+            i++;
+          }
+          out.push(`<p>${p.join('<br />\n')}</p>`);
+        }
+
+        return { html: out.join('\n'), headingCount };
+      }
+
+      function render() {
+        const raw = mdInput.value;
+        const res = mdToHtml(raw);
+        lastHtml = res.html;
+        previewBox.innerHTML = res.html || '<p style="color:var(--muted);">왼쪽에 Markdown을 입력하면 바로 미리보기가 나타납니다.</p>';
+        htmlOut.value = res.html;
+
+        stChars.textContent = raw.length.toLocaleString('ko-KR');
+        const trimmed = raw.trim();
+        stWords.textContent = trimmed ? trimmed.split(/\s+/).length.toLocaleString('ko-KR') : '0';
+        stLines.textContent = raw ? raw.split('\n').length.toLocaleString('ko-KR') : '0';
+        stHeadings.textContent = res.headingCount.toLocaleString('ko-KR');
+      }
+
+      function setView(mode) {
+        viewMode = mode;
+        document.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === mode));
+        if (mode === 'preview') {
+          previewBox.classList.remove('hidden');
+          htmlOut.classList.add('hidden');
+          outLabel.textContent = '실시간 미리보기';
+        } else {
+          previewBox.classList.add('hidden');
+          htmlOut.classList.remove('hidden');
+          outLabel.textContent = '변환된 HTML 코드';
+        }
+      }
+
+      document.querySelectorAll('[data-view]').forEach((b) => {
+        b.addEventListener('click', () => setView(b.dataset.view));
+      });
+
+      const SAMPLE = `# 2027 작업 메모
+
+서버 전송 없이 **브라우저 안에서** 바로 변환되는 *Markdown 미리보기*입니다.
+
+## 할 일 체크리스트
+- [x] HTML 이스케이프 안전 처리
+- [x] 표·코드 블록·체크리스트 지원
+- [ ] 내 문서 작성 후 \`.html\` 또는 \`.md\`로 저장
+
+## 비교표 예시
+| 항목 | 2026년 | 2027년 |
+| :--- | ---: | ---: |
+| 최저시급 | 10,320원 | **10,700원** |
+| 인적용역 원천징수 | 3.3% | **2.2%** |
+
+> 지급일 기준으로 2027년 1월 1일 이후 지급되는 일반 인적용역 소득에 2.2%가 적용됩니다.
+
+\`\`\`js
+const net = 1000000 - Math.floor(1000000 * 0.022 / 10) * 10;
+console.log(net); // 978000
+\`\`\`
+
+더 많은 도구는 [2027 급여·생활 계산기](../)에서 확인하세요.
+`;
+
+      function downloadFile(content, filename, type) {
+        const blob = new Blob([content], { type });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+      }
+
+      mdInput.addEventListener('input', render);
+      document.getElementById('sampleBtn').addEventListener('click', () => {
+        mdInput.value = SAMPLE;
+        render();
+        showToast('샘플 문서를 넣었어요');
+      });
+      document.getElementById('clearBtn').addEventListener('click', () => {
+        mdInput.value = '';
+        render();
+        showToast('입력 내용을 지웠어요');
+      });
+      document.getElementById('copyHtmlBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(lastHtml);
+          showToast('HTML 코드를 복사했어요');
+        } catch (_) {
+          showToast('복사 권한이 없어 직접 선택해 주세요');
+        }
+      });
+      document.getElementById('dlHtmlBtn').addEventListener('click', () => {
+        const doc = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>Markdown Export</title></head><body>\n${lastHtml}\n</body></html>`;
+        downloadFile(doc, 'markdown-export.html', 'text/html;charset=utf-8');
+        showToast('.html 파일로 저장했어요');
+      });
+      document.getElementById('dlMdBtn').addEventListener('click', () => {
+        downloadFile(mdInput.value, 'document.md', 'text/markdown;charset=utf-8');
+        showToast('.md 파일로 저장했어요');
+      });
+
+      mdInput.value = SAMPLE;
+      render();
+    })();
+  </script>
+</body>
+</html>

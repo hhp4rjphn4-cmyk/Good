@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>부가세(10%) · 프리랜서 인적용역 2.2% 원천징수 계산기 (2027 개정) | 2027 급여·생활 계산기</title>
+  <meta name="description" content="무료 부가가치세(10%) 정산·역산 및 프리랜서 인적용역 원천징수 계산기. 2027년 1월 1일 시행 소득세법 개정(법률 제22151호)으로 인하된 2.2%와 기존 3.3%를 나란히 비교하고 세전·실수령액을 양방향으로 즉시 계산하세요." />
+  <link rel="canonical" href="https://hhp4rjphn4-cmyk.github.io/Good/vat.html" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="2027 급여·생활 계산기" />
+  <meta property="og:title" content="부가세(10%) · 프리랜서 2.2% 원천징수 계산기 (2027 개정)" />
+  <meta property="og:description" content="2027년 1월 1일 시행 인적용역 2.2%(기존 3.3% 비교) 세전·실수령 역산과 부가가치세 10% 공급가액·합계금액 계산을 서버 전송 없이 바로 처리하세요." />
+  <meta property="og:url" content="https://hhp4rjphn4-cmyk.github.io/Good/vat.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="부가세(10%) · 프리랜서 2.2% 원천징수 계산기" />
+  <meta name="twitter:description" content="2027 시행 인적용역 2.2% vs 3.3% 비교 및 부가세 10% 역산 계산기. 서버 전송 없음." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "부가세(10%) · 프리랜서 인적용역 2.2% 원천징수 계산기",
+    "url": "https://hhp4rjphn4-cmyk.github.io/Good/vat.html",
+    "description": "부가가치세(10%) 공급가액·합계금액 역산과 2027년 1월 1일 시행 소득세법 개정(법률 제22151호)에 따른 인적용역 원천징수 2.2%(기존 3.3% 비교) 세전·실수령액을 브라우저 안에서 계산하는 무료 웹 도구입니다.",
+    "inLanguage": "ko-KR",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "웹 브라우저 (모바일·데스크톱)",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "2027 급여·생활 계산기",
+      "url": "https://hhp4rjphn4-cmyk.github.io/Good/"
+    },
+    "featureList": [
+      "2027년 1월 1일 시행 프리랜서 인적용역 원천징수 2.2%(소득세 2%+지방소득세 0.2%) 계산",
+      "기존 3.3%·예외 직종 및 2026년 대비 실수령액 차액 즉시 비교",
+      "세전 계약금액 ↔ 실수령액 양방향 역산 (10원 미만 절사 반영)",
+      "부가가치세(10%) 공급가액 · 부가세 · 합계금액 정산 및 역산",
+      "주요 금액별(30만~1,000만 원) 클릭 조견표 및 결과 복사"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --good: #059669;
+      --good-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --radius: 16px;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --ink: #f8fafc;
+        --muted: #94a3b8;
+        --line: #334155;
+        --accent: #60a5fa;
+        --accent-soft: rgba(96, 165, 250, 0.14);
+        --good: #34d399;
+        --good-soft: rgba(52, 211, 153, 0.14);
+        --warn: #fbbf24;
+        --warn-soft: rgba(251, 191, 36, 0.14);
+        --shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 16px 14px calc(36px + env(safe-area-inset-bottom));
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    header { margin-bottom: 14px; }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin: 0;
+    }
+    .badge-new {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--good);
+      background: var(--good-soft);
+      border: 1px solid color-mix(in srgb, var(--good) 35%, transparent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      font-size: 15.5px;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+    .mode-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .pill-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 40px;
+      transition: all 0.15s;
+    }
+    .pill-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .lbl {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    input[type="number"], select {
+      width: 100%;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 44px 11px 14px;
+      min-height: 46px;
+      outline: none;
+    }
+    select { padding-right: 14px; font-size: 14.5px; font-weight: 600; }
+    input[type="number"]:focus, select:focus { border-color: var(--accent); }
+    .unit {
+      position: absolute;
+      right: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 520px) {
+      .grid2 { grid-template-columns: 1fr; }
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .chip {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .hero {
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+      text-align: center;
+    }
+    .hero-lbl { font-size: 12.5px; font-weight: 600; color: var(--accent); }
+    .hero-val {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 4px 0 4px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-sub { font-size: 13px; color: var(--muted); }
+    .rows {
+      margin-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 2px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      gap: 10px;
+    }
+    .row .k { color: var(--muted); }
+    .row .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+    .row.total .k { color: var(--ink); font-weight: 700; }
+    .row.total .v { color: var(--accent); font-size: 16px; }
+    .diff-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--good-soft);
+      border: 1px solid color-mix(in srgb, var(--good) 32%, transparent);
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .diff-box strong { color: var(--good); }
+    .warn-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--warn-soft);
+      border: 1px solid color-mix(in srgb, var(--warn) 32%, transparent);
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .warn-box strong { color: var(--warn); }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      min-width: 460px;
+    }
+    th, td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+    }
+    td.num, th.num { text-align: right; }
+    tr.clickable { cursor: pointer; }
+    tr.clickable:hover { background: var(--accent-soft); }
+    .note-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.2px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .note-list li { margin-bottom: 4px; }
+    .note-list strong { color: var(--ink); }
+    .foot {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 18px;
+      line-height: 1.9;
+    }
+    .foot a { color: var(--muted); text-decoration: none; }
+    .foot a:hover { color: var(--accent); text-decoration: underline; }
+    .sep { margin: 0 6px; opacity: 0.45; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: #111827;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back-link" href="./">← 2027 급여·생활 계산기 홈</a>
+    <header>
+      <h1>🧾 부가세 · 프리랜서 2.2% 계산기 <span class="badge-new">2027 시행 반영</span></h1>
+      <p class="sub">2027년 1월 1일 시행 인적용역 <strong>2.2%</strong>(기존 3.3% 비교) 원천징수 역산과 부가가치세 <strong>10%</strong> 정산·역산을 기기 안에서 바로 계산합니다. 서버 전송 없음.</p>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" id="tabFreelance" type="button" role="tab" aria-selected="true">프리랜서 2.2% · 3.3%</button>
+      <button class="tab" id="tabVat" type="button" role="tab" aria-selected="false">부가가치세 (10%)</button>
+    </div>
+
+    <!-- Panel 1: Freelance Withholding -->
+    <section class="panel active" id="panelFreelance" aria-label="프리랜서 인적용역 원천징수 계산">
+      <div class="card">
+        <h2>① 원천징수 금액 · 역산 계산</h2>
+        <div class="mode-row" role="group" aria-label="계산 방향">
+          <button class="pill-btn active" type="button" data-fmode="gross">세전 계약금액 → 실수령액</button>
+          <button class="pill-btn" type="button" data-fmode="net">실수령액 → 세전 계약금액 역산</button>
+        </div>
+
+        <label class="lbl" id="fInputLbl" for="fAmount">세전 계약금액 (원)</label>
+        <div class="input-wrap">
+          <input id="fAmount" type="number" inputmode="numeric" min="0" step="1000" value="1000000" />
+          <span class="unit">원</span>
+        </div>
+
+        <div class="chips" aria-label="금액 빠르게 넣기">
+          <button class="chip" type="button" data-famt="300000">30만</button>
+          <button class="chip" type="button" data-famt="500000">50만</button>
+          <button class="chip" type="button" data-famt="1000000">100만</button>
+          <button class="chip" type="button" data-famt="2000000">200만</button>
+          <button class="chip" type="button" data-famt="3000000">300만</button>
+          <button class="chip" type="button" data-famt="5000000">500만</button>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label class="lbl" for="fRate">적용 원천징수율</label>
+            <select id="fRate">
+              <option value="2">2.2% — 일반 인적용역 (2027.1.1. 이후 지급분)</option>
+              <option value="3">3.3% — 기존 요율 / 예외 직종 (의료·보험·방판 등)</option>
+              <option value="20">22% — 외국인 직업운동가 (프로스포츠 계약)</option>
+            </select>
+          </div>
+          <div>
+            <label class="lbl" for="fRound">세액 끝전 처리</label>
+            <select id="fRound">
+              <option value="floor10">10원 미만 절사 (국세청 실무 기준)</option>
+              <option value="round">원 단위 반올림 (참고)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="hero">
+          <div class="hero-lbl" id="fHeroLbl">예상 실수령액 (입금 금액)</div>
+          <div class="hero-val" id="fHeroVal">978,000원</div>
+          <div class="hero-sub" id="fHeroSub">세전 1,000,000원 − 원천징수 22,000원 (2.2%)</div>
+        </div>
+
+        <div class="rows">
+          <div class="row">
+            <span class="k">세전 계약금액</span>
+            <span class="v" id="fGrossOut">1,000,000원</span>
+          </div>
+          <div class="row">
+            <span class="k" id="fNatLbl">소득세 (국세 2.0%)</span>
+            <span class="v" id="fNatOut">−20,000원</span>
+          </div>
+          <div class="row">
+            <span class="k" id="fLocLbl">지방소득세 (국세의 10% · 0.2%)</span>
+            <span class="v" id="fLocOut">−2,000원</span>
+          </div>
+          <div class="row">
+            <span class="k">원천징수 합계</span>
+            <span class="v" id="fTaxSumOut">−22,000원</span>
+          </div>
+          <div class="row total">
+            <span class="k">실수령액</span>
+            <span class="v" id="fNetOut">978,000원</span>
+          </div>
+        </div>
+
+        <div class="diff-box" id="fDiffBox">
+          <strong>2026년(3.3%) 대비 변화:</strong> 원천징수가 <strong>11,000원</strong> 줄어 실수령액이 <strong>11,000원 더 늘어납니다.</strong> (종전 3.3% 적용 시 실수령 967,000원)
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary" id="fCopyBtn" type="button">계산 결과 복사</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>② 주요 금액별 2.2% vs 3.3% 한눈에 비교</h2>
+        <p class="sub" style="margin-bottom:10px;">행을 누르면 위 계산기에 바로 들어갑니다. (10원 미만 절사 기준)</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>세전 금액</th>
+                <th class="num">2027 실수령 (2.2%)</th>
+                <th class="num">기존 실수령 (3.3%)</th>
+                <th class="num">실수령 증가</th>
+              </tr>
+            </thead>
+            <tbody id="fTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>③ 2027년 1월 1일 인적용역 개정 핵심 (지급일 기준 주의)</h2>
+        <div class="warn-box" style="margin-top:0; margin-bottom:12px;">
+          <strong>지급일 기준 적용!</strong> 2026년에 작업을 끝낸 외주라도 <strong>2027년 1월 1일 이후에 대금을 지급</strong>하면 개정 세율 <strong>2.2%</strong>가 적용됩니다. 반대로 2026년 12월 31일까지 이미 지급된 건은 기존 3.3% 그대로입니다. (소득세법 부칙 제16조)
+        </div>
+        <ul class="note-list">
+          <li><strong>법령 근거:</strong> 「소득세법」 [시행 2027.1.1.] [법률 제22151호, 2026.12.22. 일부개정] 제129조제1항제3호.</li>
+          <li><strong>2.2% 인하 대상:</strong> 일반 프리랜서·강사·디자이너·개발자·작가 등 원천징수대상 사업소득 (소득세 2% + 지방소득세 0.2%).</li>
+          <li><strong>3.3% 유지 예외 직종:</strong> 의료보건 용역(가목), 보험모집인·방문판매/후원방문판매원·음료품 계약배달 판매원(나목).</li>
+          <li><strong>원천징수 ≠ 최종 세금:</strong> 원천징수율은 선납(미리 떼는) 비율만 낮춘 것입니다. 실제 연간 세액은 <strong>다음 해 5월 종합소득세 신고</strong>에서 정산되므로, 미리 덜 뗀 만큼 5월 추가 납부(또는 환급 감소) 가능성이 있습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Panel 2: VAT 10% -->
+    <section class="panel" id="panelVat" aria-label="부가가치세 계산">
+      <div class="card">
+        <h2>① 부가가치세(10%) 정산 · 역산</h2>
+        <div class="mode-row" role="group" aria-label="부가세 계산 기준">
+          <button class="pill-btn active" type="button" data-vmode="supply">공급가액 기준 (부가세 별도)</button>
+          <button class="pill-btn" type="button" data-vmode="total">합계금액 기준 (부가세 포함 역산)</button>
+          <button class="pill-btn" type="button" data-vmode="vat">부가세 기준 (세액으로 역산)</button>
+        </div>
+
+        <label class="lbl" id="vInputLbl" for="vAmount">공급가액 (원)</label>
+        <div class="input-wrap">
+          <input id="vAmount" type="number" inputmode="numeric" min="0" step="1000" value="1000000" />
+          <span class="unit">원</span>
+        </div>
+
+        <div class="chips" aria-label="부가세 금액 빠르게 넣기">
+          <button class="chip" type="button" data-vamt="100000">10만</button>
+          <button class="chip" type="button" data-vamt="500000">50만</button>
+          <button class="chip" type="button" data-vamt="1000000">100만</button>
+          <button class="chip" type="button" data-vamt="3300000">330만</button>
+          <button class="chip" type="button" data-vamt="5000000">500만</button>
+          <button class="chip" type="button" data-vamt="10000000">1,000만</button>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label class="lbl" for="vRate">세율</label>
+            <select id="vRate">
+              <option value="0.1">10% (일반 과세 표준세율)</option>
+              <option value="0">0% (영세율 · 수출 등)</option>
+            </select>
+          </div>
+          <div>
+            <label class="lbl" for="vRound">원 단위 처리</label>
+            <select id="vRound">
+              <option value="round">반올림 (일반 영수증·견적서)</option>
+              <option value="floor">원 미만 버림</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="hero">
+          <div class="hero-lbl" id="vHeroLbl">총 합계금액 (부가세 포함)</div>
+          <div class="hero-val" id="vHeroVal">1,100,000원</div>
+          <div class="hero-sub" id="vHeroSub">공급가액 1,000,000원 + 부가세 100,000원</div>
+        </div>
+
+        <div class="rows">
+          <div class="row">
+            <span class="k">공급가액 (부가세 별도)</span>
+            <span class="v" id="vSupplyOut">1,000,000원</span>
+          </div>
+          <div class="row">
+            <span class="k">부가가치세 (10%)</span>
+            <span class="v" id="vVatOut">100,000원</span>
+          </div>
+          <div class="row total">
+            <span class="k">합계금액 (부가세 포함)</span>
+            <span class="v" id="vTotalOut">1,100,000원</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary" id="vCopyBtn" type="button">부가세 결과 복사</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>② 계산 공식 안내</h2>
+        <ul class="note-list">
+          <li><strong>부가세 별도 → 포함:</strong> 부가세 = 공급가액 × 10%, 합계금액 = 공급가액 + 부가세 (× 1.1).</li>
+          <li><strong>부가세 포함 → 역산:</strong> 공급가액 = 합계금액 ÷ 1.1, 부가세 = 합계금액 − 공급가액.</li>
+          <li><strong>법령 근거:</strong> 「부가가치세법」 제30조(세율 10%). 간이과세자 업종별 부가가치율 및 세금계산서 발급 의무는 국세청 안내를 확인하세요.</li>
+          <li><strong>유의:</strong> 실제 세금계산서 발행 시 1원 단수 차이는 거래처 합의 및 홈택스 입력값에 맞춰 조정합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <a href="./">2027 급여·생활 계산기</a><span class="sep">·</span>
+      <a href="severance.html">퇴직금 계산기</a><span class="sep">·</span>
+      <a href="unemployment.html">실업급여 계산기</a><span class="sep">·</span>
+      <a href="annual-leave.html">연차·연차수당 계산기</a><span class="sep">·</span>
+      <a href="loan.html">대출 이자 계산기</a><span class="sep">·</span>
+      <a href="area.html">평수·㎡ 변환기</a><span class="sep">·</span>
+      <a href="tools/">무료 웹 도구</a><span class="sep">·</span>
+      <a href="about.html">사이트 안내 · 공식 근거</a><span class="sep">·</span>
+      <a href="privacy.html">개인정보처리방침</a>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+      }
+
+      function fmtWon(n) {
+        return Math.round(n).toLocaleString('ko-KR') + '원';
+      }
+
+      function roundTax(val, mode) {
+        if (mode === 'floor10') return Math.floor(val / 10) * 10;
+        return Math.round(val);
+      }
+
+      function calcFromGross(gross, natPct, roundMode) {
+        const g = Math.max(0, Math.round(gross));
+        const nat = roundTax(g * (natPct / 100), roundMode);
+        const loc = roundTax(nat * 0.1, roundMode);
+        const tax = nat + loc;
+        return { gross: g, nat, loc, tax, net: g - tax };
+      }
+
+      // Tabs
+      const tabF = document.getElementById('tabFreelance');
+      const tabV = document.getElementById('tabVat');
+      const panelF = document.getElementById('panelFreelance');
+      const panelV = document.getElementById('panelVat');
+
+      function setTab(which) {
+        const isF = which === 'f';
+        tabF.classList.toggle('active', isF);
+        tabV.classList.toggle('active', !isF);
+        tabF.setAttribute('aria-selected', String(isF));
+        tabV.setAttribute('aria-selected', String(!isF));
+        panelF.classList.toggle('active', isF);
+        panelV.classList.toggle('active', !isF);
+      }
+      tabF.addEventListener('click', () => setTab('f'));
+      tabV.addEventListener('click', () => setTab('v'));
+
+      // Freelance section
+      let fMode = 'gross';
+      const fAmount = document.getElementById('fAmount');
+      const fRate = document.getElementById('fRate');
+      const fRound = document.getElementById('fRound');
+      const fInputLbl = document.getElementById('fInputLbl');
+      const fHeroLbl = document.getElementById('fHeroLbl');
+      const fHeroVal = document.getElementById('fHeroVal');
+      const fHeroSub = document.getElementById('fHeroSub');
+      const fGrossOut = document.getElementById('fGrossOut');
+      const fNatLbl = document.getElementById('fNatLbl');
+      const fNatOut = document.getElementById('fNatOut');
+      const fLocLbl = document.getElementById('fLocLbl');
+      const fLocOut = document.getElementById('fLocOut');
+      const fTaxSumOut = document.getElementById('fTaxSumOut');
+      const fNetOut = document.getElementById('fNetOut');
+      const fDiffBox = document.getElementById('fDiffBox');
+
+      function solveGrossFromNet(targetNet, natPct, roundMode) {
+        const t = Math.max(0, Math.round(targetNet));
+        if (t === 0) return 0;
+        const totalPct = natPct * 1.1;
+        let est = Math.round(t / (1 - totalPct / 100));
+        // Refine locally so tax rounding matches cleanly
+        let best = est;
+        const lo = Math.max(0, est - 50);
+        const hi = est + 50;
+        for (let g = lo; g <= hi; g++) {
+          const r = calcFromGross(g, natPct, roundMode);
+          if (r.net >= t) {
+            best = g;
+            break;
+          }
+        }
+        return best;
+      }
+
+      function renderFreelance() {
+        const amt = Math.max(0, parseFloat(fAmount.value) || 0);
+        const natPct = parseFloat(fRate.value);
+        const roundMode = fRound.value;
+        const totalPctText = (natPct * 1.1).toFixed(natPct === 20 ? 0 : 1);
+
+        let gross = amt;
+        if (fMode === 'net') {
+          gross = solveGrossFromNet(amt, natPct, roundMode);
+        }
+        const cur = calcFromGross(gross, natPct, roundMode);
+
+        if (fMode === 'gross') {
+          fHeroLbl.textContent = '예상 실수령액 (입금 금액)';
+          fHeroVal.textContent = fmtWon(cur.net);
+          fHeroSub.textContent = `세전 ${fmtWon(cur.gross)} − 원천징수 ${fmtWon(cur.tax)} (${totalPctText}%)`;
+        } else {
+          fHeroLbl.textContent = '필요한 세전 계약금액 (역산)';
+          fHeroVal.textContent = fmtWon(cur.gross);
+          fHeroSub.textContent = `세전 ${fmtWon(cur.gross)} 기준 실수령 ${fmtWon(cur.net)} (목표 ${fmtWon(amt)})`;
+        }
+
+        fGrossOut.textContent = fmtWon(cur.gross);
+        fNatLbl.textContent = `소득세 (국세 ${natPct.toFixed(1)}%)`;
+        fNatOut.textContent = cur.nat > 0 ? `−${fmtWon(cur.nat)}` : '0원';
+        fLocLbl.textContent = `지방소득세 (국세의 10% · ${(natPct * 0.1).toFixed(1)}%)`;
+        fLocOut.textContent = cur.loc > 0 ? `−${fmtWon(cur.loc)}` : '0원';
+        fTaxSumOut.textContent = cur.tax > 0 ? `−${fmtWon(cur.tax)}` : '0원';
+        fNetOut.textContent = fmtWon(cur.net);
+
+        if (natPct === 2) {
+          const old = calcFromGross(cur.gross, 3, roundMode);
+          const gain = cur.net - old.net;
+          fDiffBox.style.display = 'block';
+          fDiffBox.innerHTML = `<strong>2026년(3.3%) 대비 변화:</strong> 원천징수가 <strong>${fmtWon(gain)}</strong> 줄어 실수령액이 <strong>${fmtWon(gain)} 더 늘어납니다.</strong> (종전 3.3% 적용 시 실수령 ${fmtWon(old.net)})`;
+        } else if (natPct === 3) {
+          const reduced = calcFromGross(cur.gross, 2, roundMode);
+          const diff = reduced.net - cur.net;
+          fDiffBox.style.display = 'block';
+          fDiffBox.innerHTML = `<strong>일반 인적용역(2.2%)과 비교:</strong> 2.2% 대상 업종이라면 실수령액이 <strong>${fmtWon(diff)} 더 많습니다.</strong> (${fmtWon(reduced.net)})`;
+        } else {
+          fDiffBox.style.display = 'none';
+        }
+      }
+
+      document.querySelectorAll('[data-fmode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          fMode = btn.dataset.fmode;
+          document.querySelectorAll('[data-fmode]').forEach((b) => b.classList.toggle('active', b === btn));
+          fInputLbl.textContent = fMode === 'gross' ? '세전 계약금액 (원)' : '받고 싶은 실수령액 (원)';
+          renderFreelance();
+        });
+      });
+      document.querySelectorAll('[data-famt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          fAmount.value = btn.dataset.famt;
+          renderFreelance();
+        });
+      });
+      [fAmount, fRate, fRound].forEach((el) => {
+        el.addEventListener('input', renderFreelance);
+        el.addEventListener('change', renderFreelance);
+      });
+
+      document.getElementById('fCopyBtn').addEventListener('click', async () => {
+        const txt = `[프리랜서 원천징수] ${fHeroLbl.textContent}: ${fHeroVal.textContent} | 세전 ${fGrossOut.textContent}, 소득세 ${fNatOut.textContent}, 지방소득세 ${fLocOut.textContent}, 실수령 ${fNetOut.textContent}`;
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast('계산 결과를 복사했어요');
+        } catch (_) {
+          showToast('복사 권한이 없어 직접 선택해 주세요');
+        }
+      });
+
+      const tableAmts = [300000, 500000, 1000000, 2000000, 3000000, 5000000, 10000000];
+      const fTableBody = document.getElementById('fTableBody');
+      tableAmts.forEach((g) => {
+        const r2 = calcFromGross(g, 2, 'floor10');
+        const r3 = calcFromGross(g, 3, 'floor10');
+        const tr = document.createElement('tr');
+        tr.className = 'clickable';
+        tr.innerHTML = `
+          <td>${fmtWon(g)}</td>
+          <td class="num"><strong>${fmtWon(r2.net)}</strong></td>
+          <td class="num">${fmtWon(r3.net)}</td>
+          <td class="num" style="color:var(--good);font-weight:700;">+${fmtWon(r2.net - r3.net)}</td>
+        `;
+        tr.addEventListener('click', () => {
+          fMode = 'gross';
+          document.querySelectorAll('[data-fmode]').forEach((b) => b.classList.toggle('active', b.dataset.fmode === 'gross'));
+          fInputLbl.textContent = '세전 계약금액 (원)';
+          fRate.value = '2';
+          fAmount.value = String(g);
+          renderFreelance();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          showToast(`${fmtWon(g)} 적용했어요`);
+        });
+        fTableBody.appendChild(tr);
+      });
+
+      // VAT section
+      let vMode = 'supply';
+      const vAmount = document.getElementById('vAmount');
+      const vRate = document.getElementById('vRate');
+      const vRound = document.getElementById('vRound');
+      const vInputLbl = document.getElementById('vInputLbl');
+      const vHeroLbl = document.getElementById('vHeroLbl');
+      const vHeroVal = document.getElementById('vHeroVal');
+      const vHeroSub = document.getElementById('vHeroSub');
+      const vSupplyOut = document.getElementById('vSupplyOut');
+      const vVatOut = document.getElementById('vVatOut');
+      const vTotalOut = document.getElementById('vTotalOut');
+
+      function rVat(n, mode) {
+        return mode === 'floor' ? Math.floor(n) : Math.round(n);
+      }
+
+      function renderVat() {
+        const amt = Math.max(0, parseFloat(vAmount.value) || 0);
+        const rate = parseFloat(vRate.value);
+        const rmode = vRound.value;
+        let supply = 0, vat = 0, total = 0;
+
+        if (rate === 0) {
+          if (vMode === 'vat') {
+            supply = 0; vat = 0; total = 0;
+          } else {
+            supply = rVat(amt, rmode); vat = 0; total = supply;
+          }
+        } else if (vMode === 'supply') {
+          supply = rVat(amt, rmode);
+          vat = rVat(supply * rate, rmode);
+          total = supply + vat;
+        } else if (vMode === 'total') {
+          total = rVat(amt, rmode);
+          supply = rVat(total / (1 + rate), rmode);
+          vat = total - supply;
+        } else {
+          vat = rVat(amt, rmode);
+          supply = rVat(vat / rate, rmode);
+          total = supply + vat;
+        }
+
+        if (vMode === 'total') {
+          vHeroLbl.textContent = '공급가액 (부가세 별도 역산)';
+          vHeroVal.textContent = fmtWon(supply);
+        } else {
+          vHeroLbl.textContent = '총 합계금액 (부가세 포함)';
+          vHeroVal.textContent = fmtWon(total);
+        }
+        vHeroSub.textContent = `공급가액 ${fmtWon(supply)} + 부가세 ${fmtWon(vat)}`;
+        vSupplyOut.textContent = fmtWon(supply);
+        vVatOut.textContent = fmtWon(vat);
+        vTotalOut.textContent = fmtWon(total);
+      }
+
+      document.querySelectorAll('[data-vmode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          vMode = btn.dataset.vmode;
+          document.querySelectorAll('[data-vmode]').forEach((b) => b.classList.toggle('active', b === btn));
+          vInputLbl.textContent = vMode === 'supply' ? '공급가액 (원)' : vMode === 'total' ? '합계금액 (부가세 포함, 원)' : '부가가치세액 (원)';
+          renderVat();
+        });
+      });
+      document.querySelectorAll('[data-vamt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          vAmount.value = btn.dataset.vamt;
+          renderVat();
+        });
+      });
+      [vAmount, vRate, vRound].forEach((el) => {
+        el.addEventListener('input', renderVat);
+        el.addEventListener('change', renderVat);
+      });
+
+      document.getElementById('vCopyBtn').addEventListener('click', async () => {
+        const txt = `[부가세 계산] 공급가액 ${vSupplyOut.textContent} / 부가세 ${vVatOut.textContent} / 합계 ${vTotalOut.textContent}`;
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast('부가세 결과를 복사했어요');
+        } catch (_) {
+          showToast('복사 권한이 없어 직접 선택해 주세요');
+        }
+      });
+
+      renderFreelance();
+      renderVat();
+    })();
+  </script>
+</body>
+</html>
