@@ -35,7 +35,7 @@
     },
     "featureList": [
       "2027 연봉 실수령액 계산기 (2026년 대비 비교, 고용보험 1.0% 확정 반영)",
-      "2027 시급·주휴수당 계산기 (최저시급 10,700원, 3.3% 원천징수 옵션)",
+      "2027 시급·주휴수당 계산기 (최저시급 10,700원, 공식 월 209시간 환산 2,236,300원·참고 4.345주 비교, 2.2%·3.3% 원천징수 옵션)",
       "전월세 전환 계산기 (보증금↔월세 양방향)",
       "예적금 만기 이자 계산기 (단리, 15.4%·9.5%·비과세)"
     ]
@@ -372,15 +372,19 @@
             </select>
           </div>
         </div>
-        <label class="toggle">
-          <input id="tax33" type="checkbox" />
-          <span>3.3% 원천징수 적용해서 보기 (프리랜서 등)</span>
-        </label>
+        <div class="field" style="margin-bottom:0;">
+          <label for="withholding">원천징수 적용 <span class="hint">2027년 1월 1일 이후 지급분</span></label>
+          <select id="withholding">
+            <option value="0" selected>없음 (근로자 급여)</option>
+            <option value="0.022">2.2% — 일반 인적용역 프리랜서 (2027 시행)</option>
+            <option value="0.033">3.3% — 기존 요율 · 예외 직종</option>
+          </select>
+        </div>
       </div>
 
       <div class="card">
         <div class="result-hero">
-          <div class="result-label">예상 월급 (4.345주 기준, 세전)</div>
+          <div class="result-label" id="wage-hero-label">예상 월급 (월 209시간 기준, 세전)</div>
           <div class="result-big" id="wage-month">-</div>
           <div class="result-diff" id="wage-meta">-</div>
         </div>
@@ -388,7 +392,8 @@
           <tbody id="wage-rows"></tbody>
         </table>
         <p class="note">
-          ※ 주 소정근로시간이 <strong>15시간 이상</strong>이고 개근하면 주휴수당이 발생합니다(최대 주 40시간 기준 주휴 8시간). 2027년 최저임금 고시 월 환산액(209시간)은 <strong>2,236,300원</strong>입니다.
+          ※ 기본 결과는 <strong>공식 월 환산 방식</strong>입니다: 월 소정근로시간 = (주 소정근로시간 + 주휴시간) × 365 ÷ 7 ÷ 12, 1시간 미만 반올림. 주 40시간·주 5일이면 48 × 365 ÷ 7 ÷ 12 = 208.57 → <strong>209시간</strong>으로 2027년 최저임금 고시 월 환산액 <strong>2,236,300원</strong>(10,700원 × 209시간)과 일치합니다.<br />
+          ※ 실무에서 흔히 쓰는 <strong>×4.345주</strong> 값은 <strong>참고 추정치</strong>로 따로 표시하며, 공식 기준과 몇천 원 차이가 날 수 있습니다.
         </p>
         <div class="rel-links">
           <a href="annual-leave.html">연차·연차수당 계산기</a>
@@ -512,7 +517,9 @@
         </ul>
         <h3>2. 시급·주휴수당</h3>
         <p><code>주휴시간 = 주 소정근로시간이 15시간 이상이면 min(주 소정근로시간, 40) ÷ 5</code><br />
-        <code>주급 = (주 소정근로시간 + 주휴시간) × 시급</code> · <code>월 환산 = 주급 × 4.345주</code></p>
+        <code>주급 = (주 소정근로시간 + 주휴시간) × 시급</code><br />
+        <code>월 소정근로시간(공식) = (주 소정근로시간 + 주휴시간) × 365 ÷ 7 ÷ 12, 반올림</code> → <code>월급 = 월 소정근로시간 × 시급</code><br />
+        <code>참고 추정치 = 주급 × 4.345주</code> (공식 기준과 차이를 함께 표시)</p>
         <h3>3. 전월세 전환</h3>
         <p><code>월세 = (전환할 보증금 × 전환율) ÷ 12</code> · <code>보증금 = (월세 × 12) ÷ 전환율</code></p>
         <h3>4. 예적금 만기 이자 (단리)</h3>
@@ -535,8 +542,10 @@
         </div>
         <p>· 연봉 4,900만 원은 4대보험료가 월 377,330원 → 391,980원(+14,650원)으로 늘어 월 실수령액이 <strong>3,425,253원</strong>입니다.<br />
         · 연봉 8,000만 원은 국민연금 323,300원, 건강보험 232,470원, 장기요양 32,310원, 고용보험 64,660원, 소득세 추정 716,900원, 지방소득세 71,690원을 빼면 <strong>월 5,225,337원</strong>입니다.</p>
-        <h3>시급 10,700원 · 하루 8시간 · 주 5일</h3>
-        <p>주급 428,000원 + 주휴수당 85,600원 = 513,600원 → 월 <strong>2,231,592원</strong>(4.345주 기준). 고용노동부 고시 월 환산액(209시간)은 <strong>2,236,300원</strong>이며, 209시간은 48시간 × 4.345주 = 208.56시간을 반올림한 값이라 계산기 결과와 약 4,708원 차이가 납니다. 3.3% 원천징수 시 실수령은 2,157,952원입니다.</p>
+        <h3>시급 10,700원 · 하루 8시간 · 주 5일 (2027 최저임금)</h3>
+        <p>주 소정근로 40시간 + 주휴 8시간 = 주 48시간 → 월 <strong>209시간</strong>(48 × 365 ÷ 7 ÷ 12 = 208.57시간 반올림) → 월급 <strong>2,236,300원</strong>(고용노동부 고시 월 환산액과 일치). ×4.345주 참고 추정치는 513,600 × 4.345 = <strong>2,231,592원</strong>으로 공식 기준보다 4,708원 적습니다.<br />
+        2.2% 인적용역 원천징수 시 49,190원을 빼고 <strong>2,187,110원</strong>, 3.3%(기존 요율·예외 직종) 시 73,790원을 빼고 <strong>2,162,510원</strong>입니다.<br />
+        단시간 예시: 하루 4시간 × 주 5일(주 20시간 + 주휴 4시간 = 24시간) → 월 104시간 · <strong>1,112,800원</strong>(참고 1,115,796원) / 하루 6시간 × 주 5일(30 + 6 = 36시간) → 월 156시간 · <strong>1,669,200원</strong>(참고 1,673,694원).</p>
         <h3>전월세 전환</h3>
         <p>보증금 5,000만 원을 전환율 5.0%로 월세로 바꾸면 월 <strong>208,333원</strong>(연 250만 원 ÷ 12). 반대로 월세 50만 원을 전환율 5.0%로 보증금으로 바꾸면 <strong>1억 2,000만 원</strong>입니다.</p>
         <h3>예적금 (단리)</h3>
@@ -562,6 +571,14 @@
           <p>1주 소정근로시간이 <strong>15시간 이상</strong>이고 그 주의 소정근로일을 개근하면 주휴수당이 발생합니다(근로기준법 제55조). 주휴시간은 1일 소정근로시간(최대 8시간)입니다.</p>
         </details>
         <details>
+          <summary>209시간과 ×4.345주는 왜 차이가 나나요?</summary>
+          <p>고용노동부 고시 월 환산시간 209시간은 (주 40시간 + 주휴 8시간) × 365 ÷ 7 ÷ 12 = 208.57시간을 반올림한 값입니다. 실무에서 쓰는 ×4.345주는 365 ÷ 7 ÷ 12 = 4.34524…를 소수 넷째 자리에서 줄인 4.345를 곱하는 방식이라 월 209시간 기준과 4,708원(최저임금 기준) 정도 차이가 납니다. 이 계산기는 공식 고시 방식인 209시간을 기본 결과로, ×4.345주를 참고 추정치로 함께 보여 줍니다.</p>
+        </details>
+        <details>
+          <summary>프리랜서 원천징수 2.2%와 3.3% 중 무엇을 골라야 하나요?</summary>
+          <p>2027년 1월 1일 이후 지급분부터 일반 인적용역(강사·디자이너·개발자·작가 등)은 <strong>2.2%</strong>(소득세 2% + 지방소득세 0.2%)가 적용됩니다. 의료보건 용역, 보험모집인, 방문판매·후원방문판매·음료 계약배달 판매원은 <strong>3.3%</strong>가 유지됩니다(소득세법 제129조 제1항 제3호). 자세한 구분은 <a href="vat.html">부가세·프리랜서 2.2% 계산기</a>에서 확인하세요.</p>
+        </details>
+        <details>
           <summary>전월세 전환율은 얼마를 넣어야 하나요?</summary>
           <p>법정 상한은 한국은행 기준금리 + 연 2.0%p(주택임대차보호법 시행령 제9조)입니다. 실제 적용되는 전환율은 보통 4.5~6%대이므로 계약 전 기준금리와 주변 시세를 확인해 주세요.</p>
         </details>
@@ -575,7 +592,8 @@
     <div class="card sources">
       <strong>공식 출처 및 근거 (2027-01-02 확인)</strong>
       <ul>
-        <li>최저임금: 고용노동부고시 제2026-60호 (2027년 시급 10,700원 · 월 209시간 2,236,300원)</li>
+        <li>최저임금: 고용노동부고시 제2026-60호 (2027년 시급 10,700원 · 일급 85,600원 · 월 209시간 2,236,300원) — 최저임금위원회 결정현황(minimumwage.go.kr) 확인</li>
+        <li>프리랜서 원천징수: 소득세법 제129조 제1항 제3호 [시행 2027.1.1., 법률 제22151호] — 원천징수대상 사업소득 2%, 의료보건 용역·보험모집인·방문판매·후원방문판매·음료 계약배달 판매원 3%, 외국인 직업운동가 20%</li>
         <li>국민연금: 국민연금법 개정 (2026년 9.5% → 2027년 10.0%, 근로자 5.0%, 기준소득월액 41만~659만 원)</li>
         <li>건강보험·장기요양: 건강보험정책심의위원회 2027년 7.19% 동결 / 노인장기요양보험법 시행령 대통령령 제37003호(2026.12.29. 공포, 0.9994%·건보료의 13.90%)</li>
         <li>고용보험(실업급여): 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 대통령령 제37053호(2026.12.31. 공포, 2027-01-01 시행, 합계 1.8%→2.0%·근로자 0.9%→1.0%)</li>
@@ -602,6 +620,15 @@
   <script>
     const fmt = (n) => Math.round(n).toLocaleString('ko-KR') + '원';
     const floor10 = (n) => Math.floor((n + 1e-6) / 10) * 10;
+    const fmtManKorean = (won) => {
+      const man = Math.round(won / 10000);
+      if (man >= 10000) {
+        const eok = Math.floor(man / 10000);
+        const rem = man % 10000;
+        return rem > 0 ? `${eok.toLocaleString('ko-KR')}억 ${rem.toLocaleString('ko-KR')}만 원` : `${eok.toLocaleString('ko-KR')}억 원`;
+      }
+      return `${man.toLocaleString('ko-KR')}만 원`;
+    };
 
     // 탭 전환
     document.querySelectorAll('.tab').forEach((btn) => {
@@ -720,36 +747,53 @@
       document.getElementById(id).addEventListener('change', updateSalary);
     });
 
-    // 2. 시급·주휴수당
-    function updateWage() {
-      const hourly = Math.max(0, Number(document.getElementById('hourly').value) || 0);
-      const hpd = Math.max(0, Number(document.getElementById('hoursPerDay').value) || 0);
-      const dpw = Number(document.getElementById('daysPerWeek').value) || 0;
-      const tax33 = document.getElementById('tax33').checked;
-
+    // 2. 시급·주휴수당 (공식 월 환산: (주 소정근로시간 + 주휴시간) × 365 ÷ 7 ÷ 12, 1시간 미만 반올림)
+    function calcWage(hourly, hpd, dpw, whRate) {
       const weeklyHours = hpd * dpw;
       const holidayHours = weeklyHours >= 15 ? Math.min(weeklyHours, 40) / 5 : 0;
       const weeklyBase = weeklyHours * hourly;
       const weeklyHoliday = holidayHours * hourly;
       const weeklyTotal = weeklyBase + weeklyHoliday;
-      const monthGross = weeklyTotal * 4.345;
-      const tax = tax33 ? floor10(monthGross * 0.033) : 0;
-      const monthNet = monthGross - tax;
+      const monthlyHours = Math.max(0, Math.round(((weeklyHours + holidayHours) * 365) / 7 / 12));
+      const monthGross = monthlyHours * hourly;
+      const monthRef = weeklyTotal * 4.345;
+      const tax = whRate > 0 ? floor10(monthGross * whRate) : 0;
+      return {
+        weeklyHours, holidayHours, weeklyBase, weeklyHoliday, weeklyTotal,
+        monthlyHours, monthGross, monthRef, diffRef: monthGross - monthRef,
+        tax, monthNet: monthGross - tax,
+      };
+    }
 
-      document.getElementById('wage-month').textContent = fmt(tax33 ? monthNet : monthGross);
+    function updateWage() {
+      const hourly = Math.max(0, Number(document.getElementById('hourly').value) || 0);
+      const hpd = Math.max(0, Number(document.getElementById('hoursPerDay').value) || 0);
+      const dpw = Number(document.getElementById('daysPerWeek').value) || 0;
+      const whRate = Math.max(0, Number(document.getElementById('withholding').value) || 0);
+      const w = calcWage(hourly, hpd, dpw, whRate);
+      const whPct = (whRate * 100).toFixed(1).replace(/\.0$/, '');
+      const diffAbs = Math.abs(Math.round(w.diffRef)).toLocaleString('ko-KR');
+      const diffSign = w.diffRef > 0.5 ? '+' : w.diffRef < -0.5 ? '−' : '';
+
+      document.getElementById('wage-hero-label').textContent =
+        `예상 월급 (월 ${w.monthlyHours}시간 기준, ${whRate > 0 ? '세후' : '세전'})`;
+      document.getElementById('wage-month').textContent = fmt(whRate > 0 ? w.monthNet : w.monthGross);
       document.getElementById('wage-meta').textContent =
-        `주 ${weeklyHours}시간 근무 · ${holidayHours > 0 ? `주휴 ${holidayHours.toFixed(1)}시간 포함` : '주 15시간 미만(주휴 없음)'}${hourly < 10700 ? ' · 2027 최저시급(10,700원) 미만' : ''}`;
+        `주 ${w.weeklyHours}시간 근무 · ${w.holidayHours > 0 ? `주휴 ${w.holidayHours.toFixed(1)}시간 포함` : '주 15시간 미만(주휴 없음)'} · 월 ${w.monthlyHours}시간(공식) vs ×4.345주 ${diffSign}${diffAbs}원${hourly < 10700 ? ' · 2027 최저시급(10,700원) 미만' : ''}`;
 
       const rows = [
         ['일급', fmt(hpd * hourly)],
-        ['주급 (기본)', fmt(weeklyBase)],
-        ['주휴수당 (주)', fmt(weeklyHoliday)],
-        ['주급 합계', fmt(weeklyTotal)],
-        ['월 환산 세전 (×4.345주)', fmt(monthGross)],
+        ['주급 (기본)', fmt(w.weeklyBase)],
+        ['주휴수당 (주)', fmt(w.weeklyHoliday)],
+        ['주급 합계', fmt(w.weeklyTotal)],
+        ['월 소정근로시간 (공식: ×365÷7÷12 반올림)', `${w.monthlyHours}시간`],
+        ['월 환산 세전 (공식 기준)', fmt(w.monthGross)],
+        ['참고: ×4.345주 추정', fmt(w.monthRef)],
+        ['공식 − 참고 차이', `${diffSign}${fmt(Math.abs(w.diffRef))}`],
       ];
-      if (tax33) {
-        rows.push(['3.3% 원천징수', '-' + fmt(tax)]);
-        rows.push(['예상 실수령', fmt(monthNet)]);
+      if (whRate > 0) {
+        rows.push([`${whPct}% 원천징수`, '−' + fmt(w.tax)]);
+        rows.push(['예상 실수령', fmt(w.monthNet)]);
       }
       document.getElementById('wage-rows').innerHTML = rows
         .map(([k, v], i) => `<tr class="${i === rows.length - 1 ? 'total' : ''}"><td>${k}</td><td class="num">${v}</td></tr>`)
@@ -761,7 +805,7 @@
         updateWage();
       });
     });
-    ['hourly', 'hoursPerDay', 'daysPerWeek', 'tax33'].forEach((id) => {
+    ['hourly', 'hoursPerDay', 'daysPerWeek', 'withholding'].forEach((id) => {
       document.getElementById(id).addEventListener('input', updateWage);
       document.getElementById(id).addEventListener('change', updateWage);
     });
@@ -786,7 +830,7 @@
         lbl.textContent = '월세 (만 원)';
         outLbl.textContent = '전환되는 보증금';
         const d = (val * 12) / rate;
-        out.textContent = `${Math.round(d / 10000).toLocaleString('ko-KR')}만 원`;
+        out.textContent = fmtManKorean(d);
         sub.textContent = `정확히 ${fmt(d)} (전환율 ${(rate * 100).toFixed(1)}%)`;
       }
     }

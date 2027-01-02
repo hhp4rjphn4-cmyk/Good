@@ -368,6 +368,19 @@
     .foot a { color: var(--muted); text-decoration: none; font-weight: 600; }
     .foot a:hover { color: var(--accent); text-decoration: underline; }
     .foot .sep { margin: 0 6px; opacity: 0.5; }
+    .guide p, .guide li { font-size: 13px; color: var(--muted); line-height: 1.65; }
+    .guide strong { color: var(--ink); }
+    .guide ul { padding-left: 18px; margin: 6px 0; }
+    details { border-top: 1px solid var(--line); padding: 11px 0; }
+    details:first-of-type { border-top: none; }
+    summary { font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    details p { font-size: 13px; color: var(--muted); margin: 6px 0 0; line-height: 1.6; }
+    .rel-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .rel-links a { font-size: 12.5px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; text-decoration: none; }
+    .rel-links a:hover { border-color: var(--accent); }
+    .sources { font-size: 12.5px; color: var(--muted); }
+    .sources ul { padding-left: 18px; margin: 6px 0 0; }
+    .sources li { margin-bottom: 4px; }
   </style>
 </head>
 <body>
@@ -559,6 +572,78 @@
           <tbody id="refTableBody"></tbody>
         </table>
       </div>
+    </section>
+
+    <section class="card guide" aria-labelledby="area-example-title">
+      <h2 id="area-example-title">실제 계산 예시 (검증 숫자)</h2>
+      <p>아래 값은 이 페이지의 변환기로 직접 계산한 결과입니다(법정 환산식 1평 = 400/121㎡, 1 ft = 0.3048m).</p>
+      <div class="table-wrap">
+        <table aria-label="면적 변환 예시">
+          <thead><tr><th>입력</th><th class="num">㎡</th><th class="num">평</th><th class="num">ft²</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>1평</td><td class="num">3.31㎡</td><td class="num">1평</td><td class="num">35.58 ft²</td><td>1평 = 400/121㎡ ≈ 3.3058㎡</td></tr>
+            <tr><td>1㎡</td><td class="num">1㎡</td><td class="num">0.3평</td><td class="num">10.76 ft²</td><td>1㎡ = 0.3025평</td></tr>
+            <tr><td>전용 26.45㎡</td><td class="num">26.45㎡</td><td class="num">8평</td><td class="num">284.71 ft²</td><td>8평 = 26.45㎡</td></tr>
+            <tr><td>전용 33.06㎡</td><td class="num">33.06㎡</td><td class="num">10평</td><td class="num">355.85 ft²</td><td>10평 = 33.06㎡</td></tr>
+            <tr><td>전용 59㎡</td><td class="num">59㎡</td><td class="num">17.85평</td><td class="num">635.07 ft²</td><td>국민 소형</td></tr>
+            <tr><td>전용 84㎡</td><td class="num">84㎡</td><td class="num">25.41평</td><td class="num">904.17 ft²</td><td>흔히 '34평형'이라 부르는 국민 평형</td></tr>
+            <tr><td>전용 100㎡</td><td class="num">100㎡</td><td class="num">30.25평</td><td class="num">1,076.39 ft²</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>· 84㎡ = 25.41평 = 904.17 ft² = 100.46 yd², 정사각형 한 변 약 9.17m입니다.<br />
+      · 84㎡ 아파트(전용률 75%)의 추정 공급면적은 112㎡(33.9평), 공용면적 28㎡(8.5평)입니다.<br />
+      · 8억 원에 매매된 전용 84㎡는 평당 약 <strong>3,148만 원</strong>, ㎡당 약 <strong>952만 원</strong>입니다.<br />
+      · 가로 3.6m × 세로 4.2m 방은 15.12㎡(약 4.57평, 162.75 ft²)입니다.</p>
+    </section>
+
+    <section class="card guide">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <details>
+        <summary>1평은 몇 ㎡인가요? 왜 3.3㎡라고 하나요?</summary>
+        <p>1평 = 400/121㎡ ≈ <strong>3.305785㎡</strong>입니다. 1㎡ = 0.3025평입니다. 계산을 간단히 하려고 소수 둘째 자리까지 줄여 "3.3㎡"라고 부르는 것이며, 정확한 계약·등기 계산에는 3.305785를 써야 오차가 적습니다.</p>
+      </details>
+      <details>
+        <summary>평은 법정 단위인가요?</summary>
+        <p>대한민국의 법정 계량단위는 제곱미터(㎡)입니다. 「계량에 관한 법률」 제6조는 비법정단위의 계량·광고 사용을 금지하면서, 산업통상부령이 정한 표시요건을 갖추면 법정단위와 함께 표시할 수 있게 합니다. 그래서 부동산 광고·계약서에서는 ㎡를 기본으로 쓰고 평을 병기하는 경우가 많습니다.</p>
+      </details>
+      <details>
+        <summary>전용면적·공급면적·계약면적은 어떻게 다른가요?</summary>
+        <p>① 전용면적은 현관 안에서 실제로 생활하는 면적, ② 공급면적은 전용면적 + 주거공용면적(복도·계단·엘리베이터 등), ③ 계약면적은 공급면적에 기타공용면적(주차장 등)을 더한 면적입니다. 전용률(전용면적 ÷ 공급면적)은 아파트 75% 안팎, 오피스텔 50% 안팎, 빌라·단독주택 84% 안팎이지만 단지별로 다릅니다.</p>
+      </details>
+      <details>
+        <summary>84㎡ 아파트를 왜 34평형이라고 부르나요?</summary>
+        <p>84㎡는 전용면적 기준 25.41평이지만, 분양 광고에서 쓰는 공급면적(전용률 75% 기준 약 112㎡)은 약 33.9평이라 흔히 "34평형"이라고 부릅니다. 계약서·등기에는 전용면적이 적히므로 두 면적을 구분해 확인하세요.</p>
+      </details>
+      <details>
+        <summary>평당 가격은 전용면적 기준인가요, 공급면적 기준인가요?</summary>
+        <p>기준으로 삼는 면적에 따라 달라집니다. 위 ④ 계산기에서 "입력 면적 그대로(전용)"와 "추정 공급면적 기준" 중 선택해 비교할 수 있습니다. 언론·호갱노노 등에서 말하는 평당 가격은 보통 공급면적 또는 전용면적 중 어느 기준인지 함께 밝힙니다.</p>
+      </details>
+      <details>
+        <summary>제곱피트(ft²)·제곱야드(yd²)는 어떻게 변환하나요?</summary>
+        <p>국제피트 1 ft = 0.3048m이므로 1 ft² = 0.09290304㎡이고, 1 yd = 0.9144m이므로 1 yd² = 0.83612736㎡입니다. 예를 들어 84㎡는 904.17 ft², 100.46 yd²입니다.</p>
+      </details>
+    </section>
+
+    <section class="card guide">
+      <h2>관련 도구</h2>
+      <div class="rel-links">
+        <a href="./">2027 급여·생활 계산기 홈</a>
+        <a href="loan.html">대출 이자 계산기</a>
+        <a href="vat.html">부가세·프리랜서 2.2% 계산기</a>
+        <a href="annual-leave.html">연차·연차수당 계산기</a>
+      </div>
+    </section>
+
+    <section class="card sources">
+      <strong>공식 출처 및 근거 (2027-01-02 확인)</strong>
+      <ul>
+        <li>계량에 관한 법률 제6조(비법정단위의 사용금지 등) — 법정단위는 ㎡, 비법정단위의 계량·광고 사용 금지(법정단위와 병기 표시는 허용)</li>
+        <li>1평 = 6척 × 6척 = (20/11m)² = 400/121㎡ ≈ 3.305785㎡ (1척 = 10/33m), 1㎡ = 0.3025평</li>
+        <li>국제피트 1 ft = 0.3048m, 1 yd = 0.9144m (국제도량형국 정의)</li>
+        <li>공식 확인처: 국가법령정보센터(law.go.kr) · 한국표준과학연구원(KRISS) · 국토교통부</li>
+        <li>본 변환기는 참고용이며, 계약·등기 등 법적 효력이 있는 면적은 건축물대장·등기부등본을 확인하세요.</li>
+      </ul>
     </section>
 
     <div class="notice">

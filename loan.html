@@ -254,6 +254,13 @@
     .foot a { color: var(--accent); text-decoration: none; }
     .foot a:hover { text-decoration: underline; }
     .sep { opacity: 0.5; }
+    .rel-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .rel-links a { font-size: 12.5px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; text-decoration: none; }
+    .rel-links a:hover { border-color: var(--accent); }
+    .sources { font-size: 12.5px; color: var(--muted); }
+    .sources ul { padding-left: 18px; margin: 6px 0 0; }
+    .sources li { margin-bottom: 4px; }
+    .warn-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--warn-soft); font-size: 12.5px; line-height: 1.55; }
     @media (max-width: 480px) {
       .row2 { grid-template-columns: 1fr; }
       .hero-value { font-size: 26px; }
@@ -399,8 +406,67 @@
       </details>
       <details>
         <summary>전세대출·청년 버팀목대출도 계산할 수 있나요?</summary>
-        <p>네. 대부분 만기일시 상환이므로 상단에서 <strong>만기일시</strong>를 고르고 보증금·대출 금리·기간(보통 24개월)을 넣으면 월 예상 이자를 바로 알 수 있습니다.</p>
+        <p>네. 대부분 만기일시 상환이므로 상단에서 <strong>만기일시</strong>를 고르고 보증금·대출 금리·기간(보통 24개월)을 넣으면 월 예상 이자를 바로 알 수 있습니다. 예: 1억 원·연 3.0%·24개월이면 매월 이자 <strong>250,000원</strong>, 총 이자 <strong>6,000,000원</strong>입니다.</p>
       </details>
+      <details>
+        <summary>원리금균등 월 납입금은 어떤 공식인가요?</summary>
+        <p>월 이자율 r = 연 금리 ÷ 12, 기간 n(개월)일 때 월 납입금 = 원금 × r × (1+r)^n ÷ ((1+r)^n − 1)입니다. 금리가 0%이면 원금 ÷ n으로 계산하며, 매달 반올림하면서 마지막 회차에서 잔액이 정확히 0원이 되도록 조정합니다.</p>
+      </details>
+      <details>
+        <summary>이자제한법상 최고이자율은 얼마인가요?</summary>
+        <p>「이자제한법」 제2조 제1항의 최고이자율은 연 <strong>20%</strong>입니다(대통령령 제31593호, 2021.7.7. 시행). 약정 이자가 연 20%를 초과하면 초과 부분은 무효이며, 원금이 10만 원 미만인 대차에는 적용되지 않습니다. 다만 은행·대부업 등은 별도 법률(은행법·대부업법 등)의 규율을 받습니다.</p>
+      </details>
+    </section>
+
+    <section class="card guide" aria-labelledby="loan-example-title">
+      <h2 id="loan-example-title">실제 계산 예시 (검증 숫자)</h2>
+      <p>아래 값은 이 페이지의 계산기로 직접 계산한 결과입니다(월 복리·월 이율, 원 단위 반올림).</p>
+      <div class="table-scroll">
+        <table aria-label="대출 계산 예시">
+          <thead><tr><th>조건</th><th>상환 방식</th><th class="num">첫 납입액</th><th class="num">총 이자</th><th class="num">총 상환액</th></tr></thead>
+          <tbody>
+            <tr><td>1억 원 · 연 4.2% · 36개월</td><td>원리금균등</td><td class="num">2,961,304원</td><td class="num">6,606,930원</td><td class="num">106,606,930원</td></tr>
+            <tr><td>1억 원 · 연 4.2% · 36개월</td><td>원금균등</td><td class="num">3,127,778원</td><td class="num">6,475,000원</td><td class="num">106,475,000원</td></tr>
+            <tr><td>1억 원 · 연 4.2% · 36개월</td><td>만기일시</td><td class="num">350,000원</td><td class="num">12,600,000원</td><td class="num">112,600,000원</td></tr>
+            <tr><td>1억 원 · 연 4.2% · 36개월 · 거치 12개월</td><td>원리금균등</td><td class="num">4,351,400원</td><td class="num">8,633,589원</td><td class="num">108,633,589원</td></tr>
+            <tr><td>5,000만 원 · 연 3.0% · 24개월</td><td>원리금균등</td><td class="num">2,149,061원</td><td class="num">1,577,454원</td><td class="num">51,577,454원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>· 1억 원·4.2%·36개월에서 원금균등은 첫 달 부담이 3,127,778원으로 가장 크지만 총 이자가 6,475,000원으로 원리금균등(6,606,930원)보다 131,930원 적고, 만기일시(12,600,000원)보다 6,125,000원 적습니다.<br />
+      · 거치 12개월을 두면 그 12개월 동안은 이자 350,000원만 내고, 13회차부터 4,351,400원씩 갚습니다. 거치기간이 없는 경우(총 이자 6,606,930원)보다 총 이자가 2,026,659원 늘어납니다.<br />
+      · 전세대출 만기일시(1억 원·연 3.0%·24개월)는 매월 이자 <strong>250,000원</strong>, 총 이자 <strong>6,000,000원</strong>입니다. 금리 0%면 1억 원·36개월 원리금균등이 월 <strong>2,777,778원</strong>, 총 이자 0원입니다.</p>
+    </section>
+
+    <section class="card guide">
+      <h2>계산 공식 · 예외 조건</h2>
+      <ul>
+        <li><strong>적용 공식:</strong> 월 이율 r = 연 금리 ÷ 12, 기간 n개월, 거치 g개월. 원리금균등 월 납입금 = 원금 × r × (1+r)<sup>n−g</sup> ÷ ((1+r)<sup>n−g</sup> − 1), 원금균등 월 원금 = 원금 ÷ (n−g), 만기일시는 매월 원금 × r 이자만 납부 후 만기에 원금 상환.</li>
+        <li><strong>거치기간:</strong> 거치 중에는 이자만 내고 원금은 줄지 않아 총 이자가 늘어납니다. 만기일시에는 거치기간을 따로 두지 않습니다(입력해도 0으로 처리).</li>
+        <li><strong>0% 무이자:</strong> 이자 0원으로 원금만 n등분합니다.</li>
+        <li><strong>이자제한법 상한:</strong> 개인 간 금전대차의 최고이자율은 연 20%입니다(대통령령 제31593호, 2021.7.7. 시행). 원금 10만 원 미만 대차는 적용 예외입니다.</li>
+        <li><strong>실제와 차이 나는 경우:</strong> 금융기관은 월별 일수 계산(윤년 366일 포함), 중도상환수수료, 인지세, 우대금리 변동, 고정/변동금리 전환을 적용하므로 실제 납입액은 달라질 수 있습니다. 이 계산기는 월 복리·월 단위 단순 모형입니다.</li>
+      </ul>
+    </section>
+
+    <section class="card guide">
+      <h2>관련 도구</h2>
+      <div class="rel-links">
+        <a href="./">2027 급여·생활 계산기 홈</a>
+        <a href="area.html">평수·㎡ 변환기</a>
+        <a href="vat.html">부가세·프리랜서 2.2% 계산기</a>
+        <a href="annual-leave.html">연차·연차수당 계산기</a>
+      </div>
+    </section>
+
+    <section class="card sources">
+      <strong>공식 출처 및 근거 (2027-01-02 확인)</strong>
+      <ul>
+        <li>이자제한법 제2조(이자의 최고한도) · 이자제한법 제2조제1항의 최고이자율에 관한 규정(대통령령 제31593호, 2021.7.7. 시행, 연 20%)</li>
+        <li>대출 상환 방식·금리는 금융기관 약정에 따르며, 본 계산기는 표준 할부·단리·월 복리 공식을 사용한 참고용 추정치입니다</li>
+        <li>공식 확인처: 국가법령정보센터(law.go.kr) · 금융감독원 · 각 금융기관 상품설명서</li>
+        <li>본 계산기 결과는 참고용이며 금융·법률 자문이 아닙니다.</li>
+      </ul>
     </section>
 
     <footer class="foot">

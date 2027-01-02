@@ -224,6 +224,16 @@
       cursor: pointer;
     }
     .quick-btn:hover { border-color: var(--accent); color: var(--accent); }
+    details { border-top: 1px solid var(--line); padding: 11px 0; }
+    details:first-of-type { border-top: none; }
+    summary { font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    details p { font-size: 13px; color: var(--muted); margin: 6px 0 0; line-height: 1.6; }
+    .rel-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .rel-links a { font-size: 12.5px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; text-decoration: none; }
+    .rel-links a:hover { border-color: var(--accent); }
+    .sources { font-size: 12.5px; color: var(--muted); }
+    .sources ul { padding-left: 18px; margin: 6px 0 0; }
+    .sources li { margin-bottom: 4px; }
   </style>
 </head>
 <body>
@@ -375,7 +385,85 @@
         <li><strong>사용촉진제도 (근로기준법 제61조):</strong> 회사가 법정 절차·서면으로 사용을 촉진했는데도 근로자가 쓰지 않은 연차는 수당 지급 의무가 면제될 수 있습니다. (단, 퇴직으로 쓸 수 없게 된 연차는 지급 대상.)</li>
         <li><strong>5인 미만 사업장:</strong> 상시 근로자 5인 미만 사업장은 법정 연차 유급휴가 규정이 적용되지 않습니다(근로계약서 별도 약정 시 약정에 따름).</li>
         <li><strong>세금 공제:</strong> 연차수당은 근로소득으로 지급 시 소득세·지방소득세 및 4대보험(국민연금 기준소득 등)이 원천징수될 수 있습니다.</li>
-        <li><strong>기준일:</strong> 2026년 12월 30일 확인 기준(고용노동부·국가법령정보센터 근로기준법 제60조·제61조, 2027년 최저임금 고시 10,700원). 본 결과는 참고용 모의 계산이며 노무·법률 자문이 아닙니다.</li>
+        <li><strong>기준일:</strong> 2027년 1월 2일 확인 기준(국가법령정보센터 근로기준법 제60조·제61조, 고용노동부·최저임금위원회 2027년 최저임금 고시 10,700원·월 209시간 2,236,300원). 본 결과는 참고용 모의 계산이며 노무·법률 자문이 아닙니다.</li>
+      </ul>
+    </section>
+
+    <section class="card guide" aria-labelledby="leave-example-title">
+      <h2 id="leave-example-title">실제 계산 예시 (검증 숫자)</h2>
+      <p class="muted" style="margin-top:-6px;">아래 값은 이 페이지의 계산기로 직접 계산한 결과입니다(2027-01-02 기준, 미사용 일수는 자동 채우기, 통상임금은 월 300만 원·209시간).</p>
+      <div style="overflow-x:auto;">
+        <table aria-label="연차 발생 계산 예시">
+          <thead><tr><th>입사일</th><th>기준일</th><th>근속</th><th class="num">법정 연차</th><th>다음 발생 예정일</th></tr></thead>
+          <tbody>
+            <tr><td>2026-09-01</td><td>2027-01-02</td><td>0년 4개월 1일</td><td class="num">4일 (월차)</td><td>2027-02-01</td></tr>
+            <tr><td>2024-03-01</td><td>2027-01-02</td><td>2년 10개월 1일</td><td class="num">15일</td><td>2027-03-01</td></tr>
+            <tr><td>2023-01-01</td><td>2027-01-02</td><td>4년 0개월 1일</td><td class="num">16일 (15+1)</td><td>2028-01-01</td></tr>
+            <tr><td>2021-01-01</td><td>2027-01-02</td><td>6년 0개월 1일</td><td class="num">17일 (15+2)</td><td>2028-01-01</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>연차수당 계산 예시</h3>
+      <ul>
+        <li>월 통상임금 <strong>3,000,000원</strong> ÷ 월 소정근로시간 <strong>209시간</strong> = 통상시급 14,354.07원 → 1일(8시간) 114,832.54원</li>
+        <li>미사용 <strong>15일</strong> → 114,832.54 × 15 = <strong>1,722,488원</strong> (1원 미만 버림)</li>
+        <li>미사용 <strong>5일</strong> → <strong>574,162원</strong> · 미사용 <strong>4일</strong>(2026-09-01 입사자 월차 4일) → <strong>459,330원</strong></li>
+        <li>시급 직접 입력: 통상시급 10,700원 × 8시간 × 15일 = <strong>1,284,000원</strong></li>
+      </ul>
+      <p class="muted">※ 연차수당 = 미사용 일수 × 통상시급 × 1일 소정근로시간이며, 마지막에 원 미만을 버립니다.</p>
+    </section>
+
+    <section class="card guide">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <details>
+        <summary>입사 1년 미만 연차는 언제 발생하고 언제까지 쓸 수 있나요?</summary>
+        <p>1개월 개근하면 다음 달에 1일씩(1년간 최대 11일) 발생합니다. 2020.3.31. 개정으로 1년 미만 기간에 발생한 연차는 입사 1주년 전날까지만 사용·청구할 수 있고, 그때까지 쓰지 않으면 소멸합니다.</p>
+      </details>
+      <details>
+        <summary>만 1년 이후의 15일은 언제 생기나요?</summary>
+        <p>직전 1년 출근율이 80% 이상이면 입사 1주년이 지난 뒤 15일이 발생합니다. 3년 이상 계속 근로하면 최초 1년을 초과하는 매 2년마다 1일씩 가산되어(만 3년·4년 16일, 만 5년·6년 17일 …) 최대 25일입니다(근로기준법 제60조 제2항·제4항).</p>
+      </details>
+      <details>
+        <summary>회계연도(1월 1일) 기준으로 연차를 주는 회사인데 어떻게 계산하나요?</summary>
+        <p>이 계산기는 입사일 기준입니다. 회계연도 기준으로 운영하는 회사는 입사 첫해 연차를 비례 부여할 수 있으나, 퇴사 시에는 근로자에게 유리한 입사일 기준으로 정산하는 것이 원칙입니다. 회사 규정이 입사일 기준보다 유리한 경우에는 그 규정을 따릅니다.</p>
+      </details>
+      <details>
+        <summary>연차수당은 어떤 임금으로 계산하나요?</summary>
+        <p>통상임금(기본급 + 정기적·일률적으로 지급되는 고정 수당)으로 계산합니다. 연장·야간·휴일근로수당, 비정기 상여금 등은 통상임금에서 제외될 수 있습니다. 월 통상임금을 월 소정근로시간(주 40시간제 209시간)으로 나눠 통상시급을 구한 뒤 1일 소정근로시간(보통 8시간)을 곱합니다.</p>
+      </details>
+      <details>
+        <summary>출근율이 80% 미만이면 연차가 없나요?</summary>
+        <p>직전 1년 출근율이 80% 미만이면 1년 이상 근속자도 1개월 개근 시 1일씩만 발생합니다. 위 계산기에서 출근율 '80% 미만'을 고르고 개근 개월 수(0~11개월)를 넣으면 그 일수로 계산됩니다.</p>
+      </details>
+      <details>
+        <summary>5인 미만 사업장도 이 계산기가 적용되나요?</summary>
+        <p>근로기준법 제60조의 연차 유급휴가는 상시 근로자 5명 이상 사업장에 적용됩니다. 5명 미만 사업장은 근로계약서에 별도로 정한 경우에만 약정에 따라 지급합니다.</p>
+      </details>
+      <details>
+        <summary>회사가 사용촉진제도를 운영하면 연차수당을 못 받나요?</summary>
+        <p>회사가 근로기준법 제61조에 따른 절차(서면 통지, 기한 지정 등)를 지켜 연차 사용을 촉진했는데도 근로자가 쓰지 않은 연차는 수당 지급 의무가 면제될 수 있습니다. 다만 퇴직으로 사용할 수 없게 된 연차는 지급 대상입니다.</p>
+      </details>
+    </section>
+
+    <section class="card guide">
+      <h2>관련 도구</h2>
+      <div class="rel-links">
+        <a href="./">2027 급여·생활 계산기 홈</a>
+        <a href="severance.html">퇴직금 계산기</a>
+        <a href="unemployment.html">실업급여 계산기</a>
+        <a href="vat.html">부가세·프리랜서 2.2% 계산기</a>
+        <a href="loan.html">대출 이자 계산기</a>
+      </div>
+    </section>
+
+    <section class="card sources">
+      <strong>공식 출처 및 근거 (2027-01-02 확인)</strong>
+      <ul>
+        <li>근로기준법 제60조(연차 유급휴가) — 1년 미만 월 1일(최대 11일), 1년 이상 15일, 3년 이상 매 2년 +1일(상한 25일)</li>
+        <li>근로기준법 제61조(연차 유급휴가의 사용 촉진)</li>
+        <li>최저임금: 고용노동부고시 제2026-60호 — 2027년 시급 10,700원 · 월 209시간 2,236,300원</li>
+        <li>공식 확인처: 국가법령정보센터(law.go.kr) · 고용노동부 · 최저임금위원회(minimumwage.go.kr)</li>
+        <li>본 계산기 결과는 참고용 추정치이며 노무·법률 자문이 아닙니다.</li>
       </ul>
     </section>
 
@@ -550,12 +638,14 @@
         let hourly = 0;
         if (payMode === "monthly") {
           const mw = Math.max(0, Number($("monthlyWage").value) || 0);
-          const mh = Math.max(1, Number($("monthlyHours").value) || 209);
+          const mhRaw = Number($("monthlyHours").value);
+          const mh = mhRaw > 0 ? mhRaw : 209;
           hourly = mw / mh;
         } else {
           hourly = Math.max(0, Number($("hourlyWage").value) || 0);
         }
-        const dailyH = Math.max(0.5, Number($("dailyHours").value) || 8);
+        const dhRaw = Number($("dailyHours").value);
+        const dailyH = dhRaw > 0 ? Math.min(dhRaw, 24) : 8;
         const days = Math.max(0, Number($("unusedDays").value) || 0);
 
         const dailyPay = hourly * dailyH;
